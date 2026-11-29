@@ -1,1 +1,13 @@
 /* You can add global styles to this file, and also import other style files */
+button{
+  gap: 8px;
+  padding: 9px 22px;
+  border: none;
+  border-radius: 14px;
+  background-color: #244d3b;
+  color: #ffffff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  box-shadow: 0 4px 10px rgba(36, 77, 59, 0.35);
+}

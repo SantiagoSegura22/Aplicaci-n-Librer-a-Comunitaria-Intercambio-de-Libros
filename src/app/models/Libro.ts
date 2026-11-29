@@ -10,6 +10,6 @@ export interface Libro{
     precio: number;
     estadoFisico: string;
     usuarioId: number;
-    disponibilida: string;
+    disponibilidad: string;
     fechaPublicacion: string;
 }

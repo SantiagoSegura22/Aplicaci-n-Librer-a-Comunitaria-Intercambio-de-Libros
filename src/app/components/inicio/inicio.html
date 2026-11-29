@@ -24,11 +24,20 @@
             <div>
                 <img [src]="libro.imagen">
                 <h3>{{libro.titulo}}</h3>
-                <p>Autor: {{libro.autor}}</p>
-                <button class="button1">detalles</button>
+                <p><strong>Autor:</strong>{{libro.autor}}</p>
+                <p><strong>Publicación:</strong> {{ libro.tipoPublicacion }}</p>
+                <button class="button1" (click)="abrirDetalleLibro(libro)">detalles</button>
             </div>
         </div>
     }
     </div>
 </div>
+
+@if (mostrarDetalle() && libroSeleccionado()) {
+  <app-cr-detalle-libro
+    [libro]="libroSeleccionado()!"
+    [areaTematica]="obtenerAreaTematica(libroSeleccionado()!.areaTematicaId)"
+    (cerrarModal)="cerrarDetalleLibro()"
+  />
+}
 
