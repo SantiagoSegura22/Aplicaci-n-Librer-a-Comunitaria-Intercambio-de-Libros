@@ -1,0 +1,34 @@
+<div class="modal-fondo">
+  <div class="modal-contenido">
+
+    <div class="modal-libro">
+      <img [src]="libro.imagen" [alt]="libro.titulo">
+    </div>
+
+    <div class="modal-informacion">
+      <h2>{{ libro.titulo }}</h2>
+      <p class="autor">Por {{ libro.autor }}</p>
+
+      <p>{{ libro.descripcion }}</p>
+
+      <div class="detalles">
+        <p><strong>Área temática:</strong> {{ areaTematica }}</p>
+        <p><strong>Estado físico:</strong> {{ libro.estadoFisico }}</p>
+        <p><strong>Publicación:</strong> {{ libro.tipoPublicacion }}</p>
+        <p><strong>Disponibilidad:</strong> {{ libro.disponibilidad }}</p>
+        <p><strong>Fecha:</strong> {{ libro.fechaPublicacion }}</p>
+
+        <p class="precio">
+          {{ libro.precio === 0 ? 'Gratuito' : '$' + libro.precio }}
+        </p>
+      </div>
+      
+      <div class="botones-detalle">
+        <button  (click)="libroSolicitado()">solicitar</button>
+        <button  (click)="cerrar()">cerrar </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>
