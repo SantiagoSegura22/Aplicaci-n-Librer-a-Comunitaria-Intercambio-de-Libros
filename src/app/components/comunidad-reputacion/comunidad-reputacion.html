@@ -1,1 +1,25 @@
-<p>comunidad-reputacion works!</p>
+<div class="comunidad-page">
+  <div class="comunidad-header">
+    <h1>Comunidad y Reputación</h1>
+  </div>
+
+  <div class="comunidad-filtros">
+    <input
+      type="search"
+      class="filtro-buscar"
+      placeholder="Buscar usuario por nombre..."
+      (input)="buscar($event)"
+    />
+  </div>
+
+  @if (cargando()) {
+    <p class="mensaje">Cargando usuarios...</p>
+  } @else if (error()) {
+    <p class="mensaje mensaje-error">{{ error() }}</p>
+  } @else {
+    <app-cr-lista-usuarios
+      [usuarios]="usuariosFiltrados()"
+      (verPerfil)="verPerfil($event)"
+    />
+  }
+</div>

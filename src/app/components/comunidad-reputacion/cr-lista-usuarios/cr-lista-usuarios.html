@@ -1,0 +1,27 @@
+@if (usuarios.length === 0) {
+  <p class="sin-resultados">No se encontraron usuarios.</p>
+} @else {
+  <div class="usuarios-grid">
+    @for (usuario of usuarios; track usuario.id) {
+      <div class="tarjeta-usuario">
+        <img [src]="usuario.foto" [alt]="usuario.nombre" class="tarjeta-usuario__foto" />
+        <h3>{{ usuario.nombre }}</h3>
+        <p class="tarjeta-usuario__ubicacion">
+          <i class="fa-solid fa-location-dot"></i> {{ usuario.ubicacion }}
+        </p>
+
+        <div class="tarjeta-usuario__reputacion">
+          @if (usuario.totalValoraciones > 0) {
+            <span class="estrellas">{{ estrellas(usuario.promedio) }}</span>
+            <span class="promedio">{{ usuario.promedio.toFixed(1) }}</span>
+            <span class="total">({{ usuario.totalValoraciones }})</span>
+          } @else {
+            <span class="total">Sin valoraciones</span>
+          }
+        </div>
+
+        <button type="button" (click)="verPerfil.emit(usuario)">Ver perfil</button>
+      </div>
+    }
+  </div>
+}
