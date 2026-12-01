@@ -25,7 +25,7 @@
       "nombre": "Marvin Castro",
       "correo": "marvin@libreria.com",
       "telefono": "0993333333",
-      "ubicacion": "Durán",
+      "ubicacion": "Guayaquil",
       "foto": "https://i.pravatar.cc/150?img=14",
       "fechaRegistro": "2026-10-05",
       "estado": "Activo"
@@ -393,7 +393,7 @@
       "fecha": "2026-10-30"
     }
   ],
-  "valoracionesUsuarios": [
+  "valoraciones": [
     {
       "id": 1,
       "usuarioEvaluadoId": 1,

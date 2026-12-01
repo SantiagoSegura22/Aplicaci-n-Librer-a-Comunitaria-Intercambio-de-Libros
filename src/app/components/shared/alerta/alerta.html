@@ -1,0 +1,12 @@
+@if (mensaje) {
+  <div [class]="'alerta alerta--' + tipo" role="alert">
+    <i class="fa-solid" [class]="iconos[tipo]"></i>
+    <span class="alerta__texto">{{ mensaje }}</span>
+
+    @if (cerrable) {
+      <button type="button" class="alerta__cerrar" (click)="cerrar.emit()" aria-label="Cerrar">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    }
+  </div>
+}

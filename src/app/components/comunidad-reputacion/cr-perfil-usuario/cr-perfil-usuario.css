@@ -1,0 +1,148 @@
+.volver {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #244d3b;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.volver:hover {
+  text-decoration: underline;
+}
+
+.perfil-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  margin-bottom: 28px;
+  background: linear-gradient(to right, #f0e8d4, #f8f3e6);
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  flex-wrap: wrap;
+}
+
+.perfil-foto {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #244d3b;
+}
+
+.perfil-datos {
+  flex: 1;
+  min-width: 200px;
+}
+
+.perfil-datos h1 {
+  margin: 0 0 8px;
+  color: #2b302d;
+}
+
+.perfil-datos p {
+  margin: 4px 0;
+  color: #6E6359;
+}
+
+.perfil-reputacion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.perfil-promedio {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #244d3b;
+}
+
+.estrellas {
+  color: #d4a017;
+  font-size: 1.1rem;
+}
+
+.total {
+  color: #6E6359;
+  font-size: 0.85rem;
+}
+
+h2 {
+  color: #6E6359;
+  margin: 28px 0 14px;
+}
+
+.libros-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.libro-mini {
+  width: 150px;
+  padding: 10px;
+  background: linear-gradient(160deg, #f8f1de 0%, #efe0c6 100%);
+  border: 1px solid #e0d2b2;
+  border-radius: 18px;
+  box-shadow: 0 2px 4px rgba(60, 50, 30, 0.12);
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.libro-mini img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.libro-mini h4 {
+  margin: 8px 0 4px;
+  font-size: 0.9rem;
+  color: #2b302d;
+}
+
+.libro-mini p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #6E6359;
+}
+
+.valoraciones-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.valoracion-item {
+  padding: 14px 18px;
+  background-color: #faf7f0;
+  border: 1px solid #e0d2b2;
+  border-radius: 14px;
+}
+
+.valoracion-item p {
+  margin: 4px 0;
+  color: #2b302d;
+}
+
+.valoracion-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.valoracion-meta {
+  color: #6E6359 !important;
+  font-size: 0.8rem;
+}
+
+.mensaje {
+  color: #6E6359;
+}
+
+.mensaje-error {
+  color: #a33a3a;
+  font-weight: 600;
+}
