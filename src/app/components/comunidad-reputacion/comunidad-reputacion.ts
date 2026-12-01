@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { ComunidadService } from '../../services/ComunidadService';
 import { Usuario } from '../../models/Usuario';
@@ -14,7 +15,7 @@ import { CrListaUsuarios } from './cr-lista-usuarios/cr-lista-usuarios';
 })
 export class ComunidadReputacion {
   private comunidadService = inject(ComunidadService);
-
+  private router = inject(Router);
   usuarios = signal<Usuario[]>([]);
   valoraciones = signal<ValoracionUsuario[]>([]);
   busqueda = signal('');
@@ -48,7 +49,7 @@ export class ComunidadReputacion {
         this.cargando.set(false);
       },
       error: () => {
-        this.error.set('No se pudieron cargar los usuarios. Verifica que el servidor de datos esté activo.');
+        this.error.set('No se pudieron cargar los usuarios. Verificar que el servidor de datos esté activo.');
         this.cargando.set(false);
       },
     });
@@ -59,6 +60,5 @@ export class ComunidadReputacion {
   }
 
   verPerfil(usuario: UsuarioReputacion): void {
-    console.log('Ver perfil de:', usuario.nombre); // temporal: lo conectamos en el siguiente paso
-  }
+  this.router.navigate(['/comunidad-reputacion/usuario', usuario.id]);  }
 }

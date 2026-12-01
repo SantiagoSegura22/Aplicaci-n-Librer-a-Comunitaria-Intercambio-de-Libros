@@ -1,0 +1,64 @@
+<div class="perfil-page">
+  <a routerLink="/comunidad-reputacion" class="volver">
+    <i class="fa-solid fa-arrow-left"></i> Volver a la comunidad
+  </a>
+
+  @if (cargando()) {
+    <p class="mensaje">Cargando perfil...</p>
+  } @else if (error()) {
+    <p class="mensaje mensaje-error">{{ error() }}</p>
+  } @else if (usuario(); as u) {
+    <div class="perfil-cabecera">
+      <img [src]="u.foto" [alt]="u.nombre" class="perfil-foto" />
+      <div class="perfil-datos">
+        <h1>{{ u.nombre }}</h1>
+        <p><i class="fa-solid fa-location-dot"></i> {{ u.ubicacion }}</p>
+        <p><i class="fa-solid fa-envelope"></i> {{ u.correo }}</p>
+        <p><i class="fa-solid fa-calendar"></i> Miembro desde {{ u.fechaRegistro }}</p>
+      </div>
+      <div class="perfil-reputacion">
+        @if (totalValoraciones() > 0) {
+          <span class="perfil-promedio">{{ promedio().toFixed(1) }}</span>
+          <span class="estrellas">{{ estrellas(promedio()) }}</span>
+          <span class="total">{{ totalValoraciones() }} valoraciones</span>
+        } @else {
+          <span class="total">Sin valoraciones todavía</span>
+        }
+      </div>
+    </div>
+
+    <h2>Publicaciones</h2>
+    @if (libros().length === 0) {
+      <p class="mensaje">Este usuario no tiene libros publicados.</p>
+    } @else {
+      <div class="libros-grid">
+        @for (libro of libros(); track libro.id) {
+          <div class="libro-mini">
+            <img [src]="libro.imagen" [alt]="libro.titulo" />
+            <h4>{{ libro.titulo }}</h4>
+            <p>{{ libro.tipoPublicacion }} ·
+              {{ libro.precio === 0 ? 'Gratuito' : '$' + libro.precio }}</p>
+          </div>
+        }
+      </div>
+    }
+
+    <h2>Valoraciones recibidas</h2>
+    @if (valoraciones().length === 0) {
+      <p class="mensaje">Aún nadie ha valorado a este usuario.</p>
+    } @else {
+      <div class="valoraciones-lista">
+        @for (v of valoraciones(); track v.id) {
+          <div class="valoracion-item">
+            <div class="valoracion-cabecera">
+              <strong>{{ nombreUsuario(v.usuarioEvaluadorId) }}</strong>
+              <span class="estrellas">{{ estrellas(v.calificacion) }}</span>
+            </div>
+            <p class="valoracion-meta">{{ v.tipoExperiencia }} · {{ v.fecha }}</p>
+            <p>{{ v.comentario }}</p>
+          </div>
+        }
+      </div>
+    }
+  }
+</div>

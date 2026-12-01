@@ -5,6 +5,7 @@ import { GestionLibros } from './components/gestion-libros/gestion-libros';
 import { GestionResenas } from './components/gestion-resenas/gestion-resenas';
 import { GestionSolicitudes } from './components/gestion-solicitudes/gestion-solicitudes';
 import { ComunidadReputacion } from './components/comunidad-reputacion/comunidad-reputacion';
+import { CrPerfilUsuario } from './components/comunidad-reputacion/cr-perfil-usuario/cr-perfil-usuario';
 
 export const routes: Routes = [
     {
@@ -17,6 +18,7 @@ export const routes: Routes = [
             {path: 'gestion-resenas' ,component: GestionResenas},
             {path: 'gestion-solicitudes' ,component: GestionSolicitudes},
             {path: 'comunidad-reputacion' ,component: ComunidadReputacion},
+            {path: 'comunidad-reputacion/usuario/:id', component: CrPerfilUsuario},
 
         ]
     }
