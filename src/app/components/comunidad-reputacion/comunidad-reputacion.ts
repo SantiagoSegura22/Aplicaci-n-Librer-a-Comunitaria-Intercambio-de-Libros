@@ -6,9 +6,10 @@ import { Usuario } from '../../models/Usuario';
 import { ValoracionUsuario } from '../../models/ValoracionUsuario';
 import { UsuarioReputacion } from '../../models/UsuarioReputacion';
 import { CrListaUsuarios } from './cr-lista-usuarios/cr-lista-usuarios';
+import { Alerta } from '../shared/alerta/alerta';
 
 @Component({
-  imports: [CrListaUsuarios],
+  imports: [CrListaUsuarios, Alerta],
   selector: 'app-comunidad-reputacion',
   styleUrl: './comunidad-reputacion.css',
   templateUrl: './comunidad-reputacion.html',

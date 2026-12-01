@@ -15,8 +15,7 @@
   @if (cargando()) {
     <p class="mensaje">Cargando usuarios...</p>
   } @else if (error()) {
-    <p class="mensaje mensaje-error">{{ error() }}</p>
-  } @else {
+    <app-alerta tipo="error" [mensaje]="error()" />  } @else {
     <app-cr-lista-usuarios
       [usuarios]="usuariosFiltrados()"
       (verPerfil)="verPerfil($event)"

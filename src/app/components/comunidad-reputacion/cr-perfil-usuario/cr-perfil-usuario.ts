@@ -5,9 +5,10 @@ import { ComunidadService } from '../../../services/ComunidadService';
 import { Usuario } from '../../../models/Usuario';
 import { Libro } from '../../../models/Libro';
 import { ValoracionUsuario } from '../../../models/ValoracionUsuario';
+import { Alerta } from '../../shared/alerta/alerta';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, Alerta],
   selector: 'app-cr-perfil-usuario',
   styleUrl: './cr-perfil-usuario.css',
   templateUrl: './cr-perfil-usuario.html',

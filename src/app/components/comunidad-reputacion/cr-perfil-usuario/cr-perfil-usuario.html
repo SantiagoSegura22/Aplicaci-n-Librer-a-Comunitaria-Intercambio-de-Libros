@@ -6,7 +6,7 @@
   @if (cargando()) {
     <p class="mensaje">Cargando perfil...</p>
   } @else if (error()) {
-    <p class="mensaje mensaje-error">{{ error() }}</p>
+    <app-alerta tipo="error" [mensaje]="error()" />
   } @else if (usuario(); as u) {
     <div class="perfil-cabecera">
       <img [src]="u.foto" [alt]="u.nombre" class="perfil-foto" />
