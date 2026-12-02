@@ -15,6 +15,9 @@
         <p><i class="fa-solid fa-location-dot"></i> {{ u.ubicacion }}</p>
         <p><i class="fa-solid fa-envelope"></i> {{ u.correo }}</p>
         <p><i class="fa-solid fa-calendar"></i> Miembro desde {{ u.fechaRegistro }}</p>
+        <a routerLink="/comunidad-reputacion/valoracion/nueva" [queryParams]="{ usuario: u.id }" class="boton-valorar">
+          <i class="fa-solid fa-star"></i> Valorar a este usuario
+        </a>
       </div>
       <div class="perfil-reputacion">
         @if (totalValoraciones() > 0) {

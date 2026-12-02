@@ -14,6 +14,9 @@ export class ComunidadService {
   private urlValoraciones = 'http://localhost:3000/valoraciones';
   private urlLibros = 'http://localhost:3000/libros';
 
+    // Usuario "logueado" (simulado): Marvin Castro
+  readonly usuarioActualId = 3;
+
   // Usuarios (solo lectura)
   getUsuarios(): Observable<Usuario[]> {
     return this.http.get<Usuario[]>(this.urlUsuarios);
@@ -35,6 +38,10 @@ export class ComunidadService {
 
   getValoracionesRecibidas(usuarioId: number): Observable<ValoracionUsuario[]> {
     return this.http.get<ValoracionUsuario[]>(`${this.urlValoraciones}?usuarioEvaluadoId=${usuarioId}`);
+  }
+
+   getValoracion(id: number): Observable<ValoracionUsuario> {
+    return this.http.get<ValoracionUsuario>(`${this.urlValoraciones}/${id}`);
   }
 
   crearValoracion(valoracion: ValoracionUsuario): Observable<ValoracionUsuario> {
