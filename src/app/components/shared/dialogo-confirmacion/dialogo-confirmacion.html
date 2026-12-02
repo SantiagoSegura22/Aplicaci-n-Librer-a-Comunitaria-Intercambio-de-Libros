@@ -1,0 +1,12 @@
+@if (abierto) {
+  <div class="dialogo-fondo" (click)="cancelar.emit()">
+    <div class="dialogo" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+      <h3>{{ titulo }}</h3>
+      <p>{{ mensaje }}</p>
+      <div class="dialogo__acciones">
+        <button type="button" class="btn-cancelar" (click)="cancelar.emit()">{{ textoCancelar }}</button>
+        <button type="button" class="btn-confirmar" (click)="confirmar.emit()">{{ textoConfirmar }}</button>
+      </div>
+    </div>
+  </div>
+}

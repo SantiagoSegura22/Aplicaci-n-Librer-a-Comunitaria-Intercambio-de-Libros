@@ -1,0 +1,69 @@
+<div class="valoraciones-page">
+  <a routerLink="/comunidad-reputacion" class="volver">
+    <i class="fa-solid fa-arrow-left"></i> Volver a la comunidad
+  </a>
+
+  <div class="valoraciones-header">
+    <h1>Mis valoraciones</h1>
+    <a routerLink="/comunidad-reputacion/valoracion/nueva" class="boton-enlace">
+      <i class="fa-solid fa-plus"></i> Nueva valoración
+    </a>
+  </div>
+
+  <app-alerta tipo="error" [mensaje]="errorGeneral()" />
+  <app-alerta tipo="exito" [mensaje]="exito()" [cerrable]="true" (cerrar)="exito.set('')" />
+
+  <div class="valoraciones-filtros">
+    <input
+      type="search"
+      class="filtro-buscar"
+      placeholder="Buscar por usuario, comentario o tipo..."
+      (input)="buscar($event)"
+    />
+  </div>
+
+  @if (cargando()) {
+    <p class="mensaje">Cargando valoraciones...</p>
+  } @else if (valoracionesFiltradas().length === 0) {
+    <p class="mensaje">No se encontraron valoraciones.</p>
+  } @else {
+    <div class="tabla-contenedor">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Usuario valorado</th>
+            <th>Calificación</th>
+            <th>Tipo</th>
+            <th>Comentario</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (v of valoracionesFiltradas(); track v.id) {
+            <tr>
+              <td>{{ nombreUsuario(v.usuarioEvaluadoId) }}</td>
+              <td class="estrellas">{{ estrellas(v.calificacion) }}</td>
+              <td>{{ v.tipoExperiencia }}</td>
+              <td>{{ v.comentario }}</td>
+              <td>{{ v.fecha }}</td>
+              <td class="acciones">
+                <a [routerLink]="['/comunidad-reputacion/valoracion', v.id, 'editar']" class="accion-editar">Editar</a>
+                <button type="button" class="accion-eliminar" (click)="valoracionAEliminar.set(v)">Eliminar</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <app-dialogo-confirmacion
+    [abierto]="valoracionAEliminar() !== null"
+    titulo="Eliminar valoración"
+    mensaje="¿Seguro que quieres eliminar esta valoración? Esta acción no se puede deshacer."
+    textoConfirmar="Eliminar"
+    (confirmar)="confirmarEliminar()"
+    (cancelar)="valoracionAEliminar.set(null)"
+  />
+</div>

@@ -6,9 +6,10 @@ import { Usuario } from '../../../models/Usuario';
 import { Libro } from '../../../models/Libro';
 import { ValoracionUsuario } from '../../../models/ValoracionUsuario';
 import { Alerta } from '../../shared/alerta/alerta';
+import { DialogoConfirmacion } from '../../shared/dialogo-confirmacion/dialogo-confirmacion';
 
 @Component({
-  imports: [RouterLink, Alerta],
+  imports: [RouterLink, Alerta, DialogoConfirmacion],
   selector: 'app-cr-perfil-usuario',
   styleUrl: './cr-perfil-usuario.css',
   templateUrl: './cr-perfil-usuario.html',
@@ -23,6 +24,8 @@ export class CrPerfilUsuario {
   usuarios = signal<Usuario[]>([]); // para mostrar el nombre de quien valoró
   cargando = signal(true);
   error = signal('');
+  exito = signal('');
+  valoracionAEliminar = signal<ValoracionUsuario | null>(null);
 
   totalValoraciones = computed(() => this.valoraciones().length);
 
@@ -65,4 +68,26 @@ export class CrPerfilUsuario {
     const llenas = Math.round(valor);
     return '★'.repeat(llenas) + '☆'.repeat(5 - llenas);
   }
+
+  esMia(v: ValoracionUsuario): boolean {
+  return v.usuarioEvaluadorId === this.comunidadService.usuarioActualId;
+}
+
+confirmarEliminar(): void {
+  const valoracion = this.valoracionAEliminar();
+  if (!valoracion || valoracion.id === undefined) return;
+
+  this.exito.set('');
+  this.comunidadService.eliminarValoracion(valoracion.id).subscribe({
+    next: () => {
+      this.valoraciones.update((lista) => lista.filter((v) => v.id !== valoracion.id));
+      this.valoracionAEliminar.set(null);
+      this.exito.set('Valoración eliminada correctamente.');
+    },
+    error: () => {
+      this.valoracionAEliminar.set(null);
+      this.error.set('No se pudo eliminar la valoración. Intenta de nuevo.');
+    },
+  });
+}
 }

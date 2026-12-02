@@ -1,0 +1,78 @@
+<div class="form-page">
+  <a routerLink="/comunidad-reputacion" class="volver">
+    <i class="fa-solid fa-arrow-left"></i> Volver a la comunidad
+  </a>
+
+  <h1>{{ modoEdicion ? 'Editar valoración' : 'Nueva valoración' }}</h1>
+
+  <app-alerta tipo="error" [mensaje]="errorGeneral()" />
+  <app-alerta tipo="exito" [mensaje]="exito()" />
+
+  <form [formGroup]="form" (ngSubmit)="guardar()" class="form-valoracion" novalidate>
+    <div class="campo">
+      <label for="usuario">Usuario a valorar</label>
+      <select id="usuario" formControlName="usuarioEvaluadoId">
+        <option [ngValue]="null" disabled>Selecciona un usuario</option>
+        @for (u of usuarios(); track u.id) {
+          <option [ngValue]="u.id">{{ u.nombre }}</option>
+        }
+      </select>
+      @if (mensajeCampo('usuarioEvaluadoId'); as msg) {
+        <small class="campo-error">{{ msg }}</small>
+      }
+    </div>
+
+    <div class="campo">
+      <span class="etiqueta">Calificación</span>
+      <div class="calificacion-opciones">
+        @for (n of calificaciones; track n) {
+          <label class="opcion-estrella" [class.activa]="form.controls.calificacion.value === n">
+            <input type="radio" formControlName="calificacion" [value]="n" />
+            {{ n }} ★
+          </label>
+        }
+      </div>
+      @if (mensajeCampo('calificacion'); as msg) {
+        <small class="campo-error">{{ msg }}</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="tipo">Tipo de experiencia</label>
+      <select id="tipo" formControlName="tipoExperiencia">
+        <option value="" disabled>Selecciona el tipo</option>
+        @for (t of tiposExperiencia; track t) {
+          <option [value]="t">{{ t }}</option>
+        }
+      </select>
+      @if (mensajeCampo('tipoExperiencia'); as msg) {
+        <small class="campo-error">{{ msg }}</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="comentario">Comentario</label>
+      <textarea id="comentario" rows="4" formControlName="comentario"
+        placeholder="Cuenta cómo fue tu experiencia..."></textarea>
+      <small class="contador">{{ form.controls.comentario.value?.length ?? 0 }}/300</small>
+      @if (mensajeCampo('comentario'); as msg) {
+        <small class="campo-error">{{ msg }}</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="fecha">Fecha de la valoración</label>
+      <input id="fecha" type="date" formControlName="fecha" [max]="hoy" />
+      @if (mensajeCampo('fecha'); as msg) {
+        <small class="campo-error">{{ msg }}</small>
+      }
+    </div>
+
+    <div class="acciones">
+      <button type="submit" [disabled]="guardando()">
+        {{ modoEdicion ? 'Guardar cambios' : 'Guardar valoración' }}
+      </button>
+      <a routerLink="/comunidad-reputacion" class="cancelar">Cancelar</a>
+    </div>
+  </form>
+</div>

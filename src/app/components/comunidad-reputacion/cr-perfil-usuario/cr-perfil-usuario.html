@@ -15,6 +15,9 @@
         <p><i class="fa-solid fa-location-dot"></i> {{ u.ubicacion }}</p>
         <p><i class="fa-solid fa-envelope"></i> {{ u.correo }}</p>
         <p><i class="fa-solid fa-calendar"></i> Miembro desde {{ u.fechaRegistro }}</p>
+        <a routerLink="/comunidad-reputacion/valoracion/nueva" [queryParams]="{ usuario: u.id }" class="boton-valorar">
+          <i class="fa-solid fa-star"></i> Valorar a este usuario
+        </a>
       </div>
       <div class="perfil-reputacion">
         @if (totalValoraciones() > 0) {
@@ -53,6 +56,12 @@
             <div class="valoracion-cabecera">
               <strong>{{ nombreUsuario(v.usuarioEvaluadorId) }}</strong>
               <span class="estrellas">{{ estrellas(v.calificacion) }}</span>
+              @if (esMia(v)) {
+                <div class="valoracion-acciones">
+                  <a [routerLink]="['/comunidad-reputacion/valoracion', v.id, 'editar']" class="accion-editar">Editar</a>
+                  <button type="button" class="accion-eliminar" (click)="valoracionAEliminar.set(v)">Eliminar</button>
+                </div>
+              }
             </div>
             <p class="valoracion-meta">{{ v.tipoExperiencia }} · {{ v.fecha }}</p>
             <p>{{ v.comentario }}</p>
@@ -62,3 +71,13 @@
     }
   }
 </div>
+<app-alerta tipo="exito" [mensaje]="exito()" [cerrable]="true" (cerrar)="exito.set('')" />
+
+<app-dialogo-confirmacion
+  [abierto]="valoracionAEliminar() !== null"
+  titulo="Eliminar valoración"
+  mensaje="¿Seguro que quieres eliminar esta valoración? Esta acción no se puede deshacer."
+  textoConfirmar="Eliminar"
+  (confirmar)="confirmarEliminar()"
+  (cancelar)="valoracionAEliminar.set(null)"
+/>
