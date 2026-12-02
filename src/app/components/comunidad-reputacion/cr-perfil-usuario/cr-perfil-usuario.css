@@ -161,3 +161,25 @@ h2 {
 .boton-valorar:hover {
   background-color: #1c3b2d;
 }
+
+.valoracion-acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.accion-editar {
+  padding: 4px 10px;
+  background-color: #244d3b;
+  color: #f8f3e6;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+
+.accion-eliminar {
+  padding: 4px 10px;
+  background-color: #a33a3a;
+  color: #f8f3e6;
+  border-radius: 8px;
+  font-size: 0.8rem;
+}

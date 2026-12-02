@@ -43,6 +43,9 @@ export class ComunidadService {
    getValoracion(id: number): Observable<ValoracionUsuario> {
     return this.http.get<ValoracionUsuario>(`${this.urlValoraciones}/${id}`);
   }
+  getValoracionesHechas(usuarioId: number): Observable<ValoracionUsuario[]> {
+    return this.http.get<ValoracionUsuario[]>(`${this.urlValoraciones}?usuarioEvaluadorId=${usuarioId}`);
+  }
 
   crearValoracion(valoracion: ValoracionUsuario): Observable<ValoracionUsuario> {
     return this.http.post<ValoracionUsuario>(this.urlValoraciones, valoracion);

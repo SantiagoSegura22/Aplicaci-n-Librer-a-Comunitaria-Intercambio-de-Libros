@@ -7,6 +7,7 @@ import { GestionSolicitudes } from './components/gestion-solicitudes/gestion-sol
 import { ComunidadReputacion } from './components/comunidad-reputacion/comunidad-reputacion';
 import { CrPerfilUsuario } from './components/comunidad-reputacion/cr-perfil-usuario/cr-perfil-usuario';
 import { CrFormularioValoracion } from './components/comunidad-reputacion/cr-formulario-valoracion/cr-formulario-valoracion';
+import { CrListaValoraciones } from './components/comunidad-reputacion/cr-lista-valoraciones/cr-lista-valoraciones';
 
 export const routes: Routes = [
     {
@@ -22,6 +23,7 @@ export const routes: Routes = [
             {path: 'comunidad-reputacion/usuario/:id', component: CrPerfilUsuario},
             {path: 'comunidad-reputacion/valoracion/nueva', component: CrFormularioValoracion},
             {path: 'comunidad-reputacion/valoracion/:id/editar', component: CrFormularioValoracion},
+            {path: 'comunidad-reputacion/mis-valoraciones', component: CrListaValoraciones},
         ]
     }
 ];

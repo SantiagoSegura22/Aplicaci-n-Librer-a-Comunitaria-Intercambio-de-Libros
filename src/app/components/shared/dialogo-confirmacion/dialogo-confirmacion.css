@@ -1,0 +1,55 @@
+.dialogo-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.dialogo {
+  width: 90%;
+  max-width: 420px;
+  padding: 24px;
+  background: linear-gradient(160deg, #f8f1de 0%, #efe0c6 100%);
+  border: 1px solid #e0d2b2;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.dialogo h3 {
+  margin: 0 0 10px;
+  color: #2b302d;
+}
+
+.dialogo p {
+  margin: 0 0 20px;
+  color: #6E6359;
+}
+
+.dialogo__acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-cancelar {
+  background: transparent;
+  color: #6E6359;
+  border: 1px solid #d0c9b8;
+  box-shadow: none;
+}
+
+.btn-cancelar:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.btn-confirmar {
+  background-color: #a33a3a;
+  color: #f8f3e6;
+}
+
+.btn-confirmar:hover {
+  background-color: #7a2626;
+}

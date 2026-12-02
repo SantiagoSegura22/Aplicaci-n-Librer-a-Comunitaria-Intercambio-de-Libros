@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink} from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { ComunidadService } from '../../services/ComunidadService';
 import { Usuario } from '../../models/Usuario';
@@ -9,7 +9,7 @@ import { CrListaUsuarios } from './cr-lista-usuarios/cr-lista-usuarios';
 import { Alerta } from '../shared/alerta/alerta';
 
 @Component({
-  imports: [CrListaUsuarios, Alerta],
+  imports: [CrListaUsuarios, Alerta, RouterLink],
   selector: 'app-comunidad-reputacion',
   styleUrl: './comunidad-reputacion.css',
   templateUrl: './comunidad-reputacion.html',

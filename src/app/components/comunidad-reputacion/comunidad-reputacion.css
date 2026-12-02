@@ -2,9 +2,31 @@
   margin-bottom: 20px;
 }
 
-.comunidad-header h1 {
-  margin: 0;
-  color: #2b302d;
+.comunidad-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.comunidad-acciones {
+  display: flex;
+  gap: 10px;
+}
+
+.boton-enlace {
+  padding: 8px 16px;
+  background-color: #244d3b;
+  color: #f8f3e6;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.boton-enlace:hover {
+  background-color: #1c3b2d;
 }
 
 .comunidad-filtros {

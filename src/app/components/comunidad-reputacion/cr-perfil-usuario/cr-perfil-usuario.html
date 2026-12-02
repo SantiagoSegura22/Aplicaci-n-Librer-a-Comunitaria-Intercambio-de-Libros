@@ -56,6 +56,12 @@
             <div class="valoracion-cabecera">
               <strong>{{ nombreUsuario(v.usuarioEvaluadorId) }}</strong>
               <span class="estrellas">{{ estrellas(v.calificacion) }}</span>
+              @if (esMia(v)) {
+                <div class="valoracion-acciones">
+                  <a [routerLink]="['/comunidad-reputacion/valoracion', v.id, 'editar']" class="accion-editar">Editar</a>
+                  <button type="button" class="accion-eliminar" (click)="valoracionAEliminar.set(v)">Eliminar</button>
+                </div>
+              }
             </div>
             <p class="valoracion-meta">{{ v.tipoExperiencia }} · {{ v.fecha }}</p>
             <p>{{ v.comentario }}</p>
@@ -65,3 +71,13 @@
     }
   }
 </div>
+<app-alerta tipo="exito" [mensaje]="exito()" [cerrable]="true" (cerrar)="exito.set('')" />
+
+<app-dialogo-confirmacion
+  [abierto]="valoracionAEliminar() !== null"
+  titulo="Eliminar valoración"
+  mensaje="¿Seguro que quieres eliminar esta valoración? Esta acción no se puede deshacer."
+  textoConfirmar="Eliminar"
+  (confirmar)="confirmarEliminar()"
+  (cancelar)="valoracionAEliminar.set(null)"
+/>
