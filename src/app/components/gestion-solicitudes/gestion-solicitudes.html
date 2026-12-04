@@ -120,20 +120,20 @@
                     <i class="fa-regular fa-eye"></i>
                   </button>
                   @if (bandeja() === 'recibidas' && solicitud.estado === 'Pendiente') {
-                    <button type="button" class="accion-icono aceptar" title="Aceptar" aria-label="Aceptar" (click)="cambiarEstado(solicitud, 'Aceptada')">
+                    <button type="button" class="accion-icono aceptar" title="Aceptar" aria-label="Aceptar" (click)="cambiarEstado(solicitud.id, 'Aceptada')">
                       <i class="fa-solid fa-check"></i>
                     </button>
-                    <button type="button" class="accion-icono rechazar" title="Rechazar" aria-label="Rechazar" (click)="cambiarEstado(solicitud, 'Rechazada')">
+                    <button type="button" class="accion-icono rechazar" title="Rechazar" aria-label="Rechazar" (click)="cambiarEstado(solicitud.id, 'Rechazada')">
                       <i class="fa-solid fa-xmark"></i>
                     </button>
                   }
                   @if (bandeja() === 'recibidas' && solicitud.estado === 'Aceptada') {
-                    <button type="button" class="accion-icono aceptar" title="Marcar entregada" aria-label="Marcar entregada" (click)="cambiarEstado(solicitud, 'Entregada')">
+                    <button type="button" class="accion-icono aceptar" title="Marcar entregada" aria-label="Marcar entregada" (click)="cambiarEstado(solicitud.id, 'Entregada')">
                       <i class="fa-solid fa-box"></i>
                     </button>
                   }
                   @if (bandeja() === 'enviadas' && solicitud.estado === 'Pendiente') {
-                    <button type="button" class="accion-icono rechazar" title="Cancelar" aria-label="Cancelar" (click)="solicitarCancelacion(solicitud)">
+                    <button type="button" class="accion-icono rechazar" title="Cancelar" aria-label="Cancelar" (click)="solicitarCancelacion()">
                       <i class="fa-solid fa-ban"></i>
                     </button>
                     <button type="button" class="accion-icono" title="Editar" aria-label="Editar" (click)="editarSolicitud(solicitud)">
@@ -141,7 +141,7 @@
                     </button>
                   }
                   @if (bandeja() === 'enviadas') {
-                    <button type="button" class="accion-icono rechazar" title="Eliminar" aria-label="Eliminar" (click)="solicitarEliminacion(solicitud)">
+                    <button type="button" class="accion-icono rechazar" title="Eliminar" aria-label="Eliminar" (click)="solicitarEliminacion()">
                       <i class="fa-regular fa-trash-can"></i>
                     </button>
                   }
