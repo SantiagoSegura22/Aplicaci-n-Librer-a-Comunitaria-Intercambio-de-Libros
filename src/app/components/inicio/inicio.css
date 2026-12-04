@@ -1,6 +1,7 @@
-h2{
-   color: #6E6359; 
+h2 {
+  color: #6E6359;
 }
+
 .CartaInicio {
   display: flex;
   align-items: stretch;
@@ -70,46 +71,51 @@ h2{
   background-color: #19382b;
 }
 
-.CartaUltimosLibros{
-    display: flex;
-    background: linear-gradient(to right, #f0e8d4, #f8f3e6);
-    border-radius: 18px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    flex-direction: column;
-    padding-left: 15px ;
-    
+.CartaUltimosLibros {
+  display: flex;
+  background: linear-gradient(to right, #f0e8d4, #f8f3e6);
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  flex-direction: column;
+  padding-left: 15px;
+
 }
-.LibrosDestacados{
-   display: flex;
-  flex-wrap: wrap;   /* si no caben, pasan a la siguiente fila */
+
+.LibrosDestacados {
+  display: flex;
+  flex-wrap: wrap;
+  /* si no caben, pasan a la siguiente fila */
   gap: 20px;
   padding-bottom: 15px;
-  
+
 }
-.marcoDestacado{
-width: 220px;
-height: 365px;
-padding: 10px;    
+
+.marcoDestacado {
+  width: 220px;
+  height: 365px;
+  padding: 10px;
   background: linear-gradient(160deg, #f8f1de 0%, #efe0c6 100%);
   border: 1px solid #e0d2b2;
-   box-shadow:
+  box-shadow:
     0 2px 4px rgba(60, 50, 30, 0.12),
     0 8px 20px rgba(60, 50, 30, 0.18);
-box-sizing: border-box;
-border-radius: 24px;
-border: 1px solid rgba(0, 0, 0, 0.08);  
+  box-sizing: border-box;
+  border-radius: 24px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
 
 }
 
-.marcoDestacado img{
+.marcoDestacado img {
   display: block;
   width: 75%;
-  height: 210px; /* opcional si quieres altura uniforme */
+  height: 210px;
+  /* opcional si quieres altura uniforme */
   margin: 0 auto;
-  object-fit: cover; /* o 'contain' si prefieres ver toda la imagen sin recortes */
+  object-fit: cover;
+  /* o 'contain' si prefieres ver toda la imagen sin recortes */
 }
-  
-  .marcoDestacado h3 {
+
+.marcoDestacado h3 {
   font-size: 1rem;
   margin: 12px 0 6px;
   /* limita el título a 2 líneas */
@@ -118,15 +124,18 @@ border: 1px solid rgba(0, 0, 0, 0.08);
   -webkit-box-orient: vertical;
   line-clamp: 2;
   overflow: hidden;
-  min-height: 2.6em;    /* reserva espacio de 2 líneas siempre */
+  min-height: 2.6em;
+  /* reserva espacio de 2 líneas siempre */
 }
 
 .marcoDestacado p {
   margin: 0;
-  margin-top: auto;     /* empuja el autor al fondo de la card */
+  margin-top: auto;
+  /* empuja el autor al fondo de la card */
   font-size: 0.9rem;
 }
-.button1{
+
+.button1 {
   display: block;
   margin: 0.5rem auto 0;
   border: none;
@@ -142,6 +151,7 @@ border: 1px solid rgba(0, 0, 0, 0.08);
   padding: 9px 22px;
 
 }
+
 .button1:hover {
   background-color: #19382b;
 }

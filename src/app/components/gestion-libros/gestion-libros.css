@@ -98,3 +98,38 @@
 .botones-crud button:hover {
   filter: brightness(0.95);
 }
+
+.contenedores-gestion{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 30px;
+  font-size: 1rem;
+}
+.cardLibrosContados{
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  justify-content: center;
+  
+}
+
+.cardLibrosContados div{
+  width: 220px;
+  height: 100px;
+  padding: 10px;
+  background: linear-gradient(160deg, #f8f1de 0%, #efe0c6 100%);
+  border: 1px solid #e0d2b2;
+  box-shadow:
+    0 2px 4px rgba(60, 50, 30, 0.12),
+    0 8px 20px rgba(60, 50, 30, 0.18);
+  box-sizing: border-box;
+  border-radius: 24px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  text-align: center;
+  font-size: 20px;
+
+}
+.numero-gestion{
+  font-size: 50px;
+}
