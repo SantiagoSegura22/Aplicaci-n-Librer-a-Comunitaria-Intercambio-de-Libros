@@ -1,8 +1,10 @@
-/* encabezado con titulo y boton */
+/* Encabezado principal de la vista */
 .resenas-header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-bottom: 20px;
 }
 
@@ -11,7 +13,27 @@
   color: #2b302d;
 }
 
-/* barra de filtros */
+/* Contenedor de botones superiores */
+.resenas-acciones {
+  display: flex;
+  gap: 10px;
+}
+
+/* Boton verde de navegacion */
+.boton-enlace {
+  padding: 8px 16px;
+  background-color: #244d3b;
+  color: #f8f3e6;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.boton-enlace:hover {
+  background-color: #1c3b2d;
+}
+
+/* Barra flexible de filtros */
 .resenas-filtros {
   display: flex;
   gap: 12px;
@@ -19,6 +41,7 @@
   flex-wrap: wrap;
 }
 
+/* Input de busqueda por titulo */
 .filtro-buscar {
   flex: 1;
   min-width: 200px;
@@ -35,7 +58,9 @@
   border-color: #244d3b;
 }
 
+/* Selectores desplegables de filtro */
 .filtro-select {
+  max-width: 210px;
   padding: 9px 14px;
   border: 1px solid #d0c9b8;
   border-radius: 10px;
@@ -46,11 +71,12 @@
   outline: none;
 }
 
-/* fila de promedio general */
+/* Banner de promedio de calificaciones */
 .resenas-promedio {
   display: flex;
   align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 10px;
   background: linear-gradient(to right, #f0e8d4, #f8f3e6);
   border-radius: 10px;
   padding: 10px 18px;
@@ -64,233 +90,65 @@
   color: #2b302d;
 }
 
+/* Color dorado de estrellas */
+.estrellas-display {
+  color: #d4a017;
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+}
+
 .promedio-valor {
   font-weight: 700;
   color: #244d3b;
 }
 
 .promedio-total {
-  color: #888;
+  color: #6e6359;
   font-size: 0.88rem;
 }
 
-/* estrellas reutilizable en cards y promedio */
-.estrellas-display {
-  color: #c8a832;
-  font-size: 1.1rem;
-  letter-spacing: 1px;
-}
-
-/* grid de cards */
+/* Cuadricula responsiva de tarjetas */
 .resenas-grid {
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
+  align-items: stretch;
 }
 
-/* card de resena, mismo estilo que marcoDestacado pero horizontal */
-.resena-card {
-  width: 320px;
-  padding: 18px;
-  box-sizing: border-box;
-  background: linear-gradient(160deg, #f8f1de 0%, #efe0c6 100%);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow:
-    0 2px 4px rgba(60, 50, 30, 0.12),
-    0 8px 20px rgba(60, 50, 30, 0.18);
-  border-radius: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.resena-card__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.resena-card__libro-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.resena-card__libro-titulo {
-  font-size: 0.95rem;
-  color: #2b302d;
-}
-
-.resena-card__usuario {
-  font-size: 0.82rem;
-  color: #777;
-  font-style: italic;
-}
-
-.resena-card__titulo {
-  font-size: 1rem;
-  margin: 0;
-  color: #333;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.resena-card__comentario {
-  font-size: 0.88rem;
-  color: #555;
-  margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  line-height: 1.5;
-}
-
-.resena-card__footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: auto;
-}
-
-.resena-card__fecha {
-  font-size: 0.82rem;
-  color: #888;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-/* reutiliza botones-crud del proyecto */
-.botones-crud {
-  display: flex;
-  gap: 6px;
-  justify-content: right;
-}
-
-.botones-crud button {
+/* Estilos base botones de tarjeta */
+.accion-editar,
+.accion-eliminar {
   width: 32px;
   height: 32px;
   padding: 0;
   min-width: 0;
-  font-size: 0.8rem;
   border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.botones-crud button.editar { background-color: #efe4c4; }
-.botones-crud button.borrar { background-color: #f4d9d9; }
-.botones-crud button.editar i { color: #6b5a2a; }
-.botones-crud button.borrar i { color: #c0392b; }
-.botones-crud button:hover { filter: brightness(0.95); }
-
-/* modal: reutiliza el mismo patron de cr-detalle-libro */
-.modal-fondo {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.6);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-  padding: 20px;
-}
-
-.modal-contenido {
-  background-color: white;
-  width: 100%;
-  max-width: 540px;
-  padding: 30px;
-  border-radius: 15px;
-  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
-}
-
-.resena-form-modal h2 {
-  margin: 0 0 4px;
-  color: #2b302d;
-}
-
-.form-divider {
-  border: none;
-  border-top: 1px solid #e0d2b2;
-  margin: 12px 0 20px;
-}
-
-/* formulario interno */
-.resena-form {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.form-grupo {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.form-grupo label {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: #444;
-}
-
-.form-grupo input,
-.form-grupo select,
-.form-grupo textarea {
-  padding: 9px 12px;
-  border: 1px solid #d0c9b8;
-  border-radius: 10px;
-  background-color: #faf7f0;
-  font-size: 0.9rem;
-  color: #2b302d;
-  outline: none;
-  font-family: inherit;
-  resize: vertical;
-}
-
-.form-grupo input:focus,
-.form-grupo select:focus,
-.form-grupo textarea:focus {
-  border-color: #244d3b;
-}
-
-/* estrellas del formulario */
-.estrellas-input {
-  display: flex;
-  gap: 4px;
-}
-
-.estrella-btn {
-  font-size: 1.6rem;
-  color: #c8a832;
-  cursor: pointer;
-  transition: transform 0.1s;
-}
-
-.estrella-btn:hover {
-  transform: scale(1.2);
-}
-
-/* botones del formulario, reutiliza botones-detalle */
-.botones-detalle {
-  display: flex;
-  gap: 12px;
-  margin-top: 6px;
-}
-
-/* boton cancelar con estilo inverso */
-.btn-cancelar {
-  background-color: #e0d9cc;
-  color: #444;
+  font-size: 0.8rem;
+  text-decoration: none;
   box-shadow: none;
 }
 
-.btn-cancelar:hover {
-  background-color: #d0c8ba;
+/* Icono editar color crema */
+.accion-editar {
+  background-color: #efe4c4;
+  color: #6b5a2a;
+}
+
+/* Icono eliminar color rojizo */
+.accion-eliminar {
+  background-color: #f4d9d9;
+  color: #c0392b;
+}
+
+.accion-editar:hover,
+.accion-eliminar:hover {
+  filter: brightness(0.95);
+}
+
+/* Texto de carga o vacio */
+.mensaje {
+  color: #6e6359;
 }

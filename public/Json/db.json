@@ -1,7 +1,7 @@
 {
   "usuarios": [
     {
-      "id": 1,
+      "id": "1",
       "nombre": "Santiago Peña",
       "correo": "santiago@libreria.com",
       "telefono": "0991111111",
@@ -11,7 +11,7 @@
       "estado": "Activo"
     },
     {
-      "id": 2,
+      "id": "2",
       "nombre": "Jordy Chango",
       "correo": "jordy@libreria.com",
       "telefono": "0992222222",
@@ -21,7 +21,7 @@
       "estado": "Activo"
     },
     {
-      "id": 3,
+      "id": "3",
       "nombre": "Marvin Castro",
       "correo": "marvin@libreria.com",
       "telefono": "0993333333",
@@ -31,7 +31,7 @@
       "estado": "Activo"
     },
     {
-      "id": 4,
+      "id": "4",
       "nombre": "Emily Villon",
       "correo": "emily@libreria.com",
       "telefono": "0994444444",
@@ -41,7 +41,7 @@
       "estado": "Activo"
     },
     {
-      "id": 5,
+      "id": "5",
       "nombre": "Andrea López",
       "correo": "andrea@libreria.com",
       "telefono": "0995555555",
@@ -51,7 +51,7 @@
       "estado": "Activo"
     },
     {
-      "id": 6,
+      "id": "6",
       "nombre": "Carlos Mendoza",
       "correo": "carlos@libreria.com",
       "telefono": "0996666666",
@@ -61,7 +61,7 @@
       "estado": "Activo"
     },
     {
-      "id": 7,
+      "id": "7",
       "nombre": "Valeria Torres",
       "correo": "valeria@libreria.com",
       "telefono": "0997777777",
@@ -71,7 +71,7 @@
       "estado": "Activo"
     },
     {
-      "id": 8,
+      "id": "8",
       "nombre": "Diego Vera",
       "correo": "diego@libreria.com",
       "telefono": "0998888888",
@@ -83,81 +83,81 @@
   ],
   "categorias": [
     {
-      "id": 1,
+      "id": "1",
       "nombre": "Literatura",
       "descripcion": "Novelas, cuentos y obras literarias"
     },
     {
-      "id": 2,
+      "id": "2",
       "nombre": "Educación",
       "descripcion": "Textos académicos y material educativo"
     },
     {
-      "id": 3,
+      "id": "3",
       "nombre": "Tecnología",
       "descripcion": "Informática, programación y tecnología"
     },
     {
-      "id": 4,
+      "id": "4",
       "nombre": "Ciencias",
       "descripcion": "Ciencias naturales, matemáticas y experimentales"
     },
     {
-      "id": 5,
+      "id": "5",
       "nombre": "Historia",
       "descripcion": "Historia, biografías y estudios sociales"
     }
   ],
   "areasTematicas": [
     {
-      "id": 1,
+      "id": "1",
       "nombre": "Novela y ficción",
       "categoriaId": 1
     },
     {
-      "id": 2,
+      "id": "2",
       "nombre": "Poesía y cuentos",
       "categoriaId": 1
     },
     {
-      "id": 3,
+      "id": "3",
       "nombre": "Programación",
       "categoriaId": 3
     },
     {
-      "id": 4,
+      "id": "4",
       "nombre": "Informática",
       "categoriaId": 3
     },
     {
-      "id": 5,
+      "id": "5",
       "nombre": "Matemáticas",
       "categoriaId": 4
     },
     {
-      "id": 6,
+      "id": "6",
       "nombre": "Biología",
       "categoriaId": 4
     },
     {
-      "id": 7,
+      "id": "7",
       "nombre": "Universitaria",
       "categoriaId": 2
     },
     {
-      "id": 8,
+      "id": "8",
       "nombre": "Historia universal",
       "categoriaId": 5
     },
     {
-      "id": 9,
+      "id": "9",
       "nombre": "Desarrollo personal",
       "categoriaId": 2
     }
   ],
   "libros": [
     {
-      "id": 1,
+      "id": "1",
       "titulo": "Cien años de soledad",
       "autor": "Gabriel García Márquez",
       "descripcion": "Novela sobre varias generaciones de la familia Buendía en Macondo.",
@@ -172,7 +172,7 @@
       "fechaPublicacion": "2026-10-20"
     },
     {
-      "id": 2,
+      "id": "2",
       "titulo": "Clean Code",
       "autor": "Robert C. Martin",
       "descripcion": "Principios y prácticas para escribir código limpio y mantenible.",
@@ -187,7 +187,7 @@
       "fechaPublicacion": "2026-10-21"
     },
     {
-      "id": 3,
+      "id": "3",
       "titulo": "Matemáticas simplificadas",
       "autor": "CONAMAT",
       "descripcion": "Material de apoyo para estudiar fundamentos matemáticos.",
@@ -202,7 +202,7 @@
       "fechaPublicacion": "2026-10-22"
     },
     {
-      "id": 4,
+      "id": "4",
       "titulo": "El principito",
       "autor": "Antoine de Saint-Exupéry",
       "descripcion": "Relato sobre la amistad, los vínculos y la forma de ver el mundo.",
@@ -217,7 +217,7 @@
       "fechaPublicacion": "2026-10-23"
     },
     {
-      "id": 5,
+      "id": "5",
       "titulo": "Java para principiantes",
       "autor": "Herbert Schildt",
       "descripcion": "Introducción a los conceptos del lenguaje Java.",
@@ -232,7 +232,7 @@
       "fechaPublicacion": "2026-10-24"
     },
     {
-      "id": 6,
+      "id": "6",
       "titulo": "Breve historia del tiempo",
       "autor": "Stephen Hawking",
       "descripcion": "Explicación divulgativa sobre el universo y la cosmología.",
@@ -247,7 +247,7 @@
       "fechaPublicacion": "2026-10-25"
     },
     {
-      "id": 7,
+      "id": "7",
       "titulo": "Don Quijote de la Mancha",
       "autor": "Miguel de Cervantes",
       "descripcion": "Clásico de la literatura española.",
@@ -262,7 +262,7 @@
       "fechaPublicacion": "2026-10-26"
     },
     {
-      "id": 8,
+      "id": "8",
       "titulo": "Introducción a la informática",
       "autor": "George Beekman",
       "descripcion": "Conceptos básicos de sistemas, software y hardware.",
@@ -277,7 +277,7 @@
       "fechaPublicacion": "2026-10-27"
     },
     {
-      "id": 9,
+      "id": "9",
       "titulo": "El diario de Ana Frank",
       "autor": "Ana Frank",
       "descripcion": "Diario personal escrito durante la Segunda Guerra Mundial.",
@@ -292,7 +292,7 @@
       "fechaPublicacion": "2026-10-28"
     },
     {
-      "id": 10,
+      "id": "10",
       "titulo": "Hábitos atómicos",
       "autor": "James Clear",
       "descripcion": "Ideas prácticas para construir hábitos y mejorar progresivamente.",
@@ -307,7 +307,7 @@
       "fechaPublicacion": "2026-10-29"
     },
     {
-      "id": 11,
+      "id": "11",
       "titulo": "Biología: la vida en la Tierra",
       "autor": "Teresa Audesirk",
       "descripcion": "Texto introductorio sobre los procesos y sistemas biológicos.",
@@ -322,7 +322,7 @@
       "fechaPublicacion": "2026-10-30"
     },
     {
-      "id": 12,
+      "id": "12",
       "titulo": "Historia del Ecuador",
       "autor": "Enrique Ayala Mora",
       "descripcion": "Recorrido por los principales procesos históricos del Ecuador.",
@@ -339,7 +339,7 @@
   ],
   "resenas": [
     {
-      "id": 1,
+      "id": "1",
       "libroId": 1,
       "usuarioId": 2,
       "calificacion": 5,
@@ -348,7 +348,7 @@
       "fecha": "2026-10-25"
     },
     {
-      "id": 2,
+      "id": "2",
       "libroId": 2,
       "usuarioId": 3,
       "calificacion": 4,
@@ -357,7 +357,7 @@
       "fecha": "2026-10-26"
     },
     {
-      "id": 3,
+      "id": "3",
       "libroId": 3,
       "usuarioId": 4,
       "calificacion": 4,
@@ -366,7 +366,7 @@
       "fecha": "2026-10-27"
     },
     {
-      "id": 4,
+      "id": "4",
       "libroId": 4,
       "usuarioId": 5,
       "calificacion": 5,
@@ -375,7 +375,7 @@
       "fecha": "2026-10-28"
     },
     {
-      "id": 5,
+      "id": "5",
       "libroId": 5,
       "usuarioId": 6,
       "calificacion": 3,
@@ -384,7 +384,7 @@
       "fecha": "2026-10-29"
     },
     {
-      "id": 6,
+      "id": "6",
       "libroId": 10,
       "usuarioId": 7,
       "calificacion": 5,
@@ -395,7 +395,7 @@
   ],
   "valoraciones": [
     {
-      "id": 1,
+      "id": "1",
       "usuarioEvaluadoId": 1,
       "usuarioEvaluadorId": 2,
       "calificacion": 5,
@@ -410,10 +410,10 @@
       "comentario": "Fue muy waos huss huss huss",
       "tipoExperiencia": "Intercambio",
       "fecha": "2026-10-31",
-      "id": 2
+      "id": "2"
     },
     {
-      "id": 3,
+      "id": "3",
       "usuarioEvaluadoId": 3,
       "usuarioEvaluadorId": 4,
       "calificacion": 5,
@@ -422,7 +422,7 @@
       "fecha": "2026-11-01"
     },
     {
-      "id": 4,
+      "id": "4",
       "usuarioEvaluadoId": 4,
       "usuarioEvaluadorId": 5,
       "calificacion": 4,
@@ -431,7 +431,7 @@
       "fecha": "2026-11-02"
     },
     {
-      "id": 5,
+      "id": "5",
       "usuarioEvaluadoId": 5,
       "usuarioEvaluadorId": 6,
       "calificacion": 5,
@@ -440,7 +440,7 @@
       "fecha": "2026-11-03"
     },
     {
-      "id": 6,
+      "id": "6",
       "usuarioEvaluadoId": 6,
       "usuarioEvaluadorId": 7,
       "calificacion": 3,
@@ -451,7 +451,7 @@
   ],
   "solicitudes": [
     {
-      "id": 1,
+      "id": "1",
       "libroId": 5,
       "usuarioSolicitanteId": 7,
       "usuarioPropietarioId": 5,
@@ -461,7 +461,7 @@
       "fechaSolicitud": "2026-11-10"
     },
     {
-      "id": 2,
+      "id": "2",
       "libroId": 3,
       "usuarioSolicitanteId": 1,
       "usuarioPropietarioId": 3,
@@ -471,7 +471,7 @@
       "fechaSolicitud": "2026-11-08"
     },
     {
-      "id": 3,
+      "id": "3",
       "libroId": 7,
       "usuarioSolicitanteId": 6,
       "usuarioPropietarioId": 7,
@@ -481,7 +481,7 @@
       "fechaSolicitud": "2026-11-02"
     },
     {
-      "id": 4,
+      "id": "4",
       "libroId": 8,
       "usuarioSolicitanteId": 4,
       "usuarioPropietarioId": 8,
@@ -491,7 +491,7 @@
       "fechaSolicitud": "2026-11-05"
     },
     {
-      "id": 5,
+      "id": "5",
       "libroId": 9,
       "usuarioSolicitanteId": 2,
       "usuarioPropietarioId": 1,
@@ -501,7 +501,7 @@
       "fechaSolicitud": "2026-11-06"
     },
     {
-      "id": 6,
+      "id": "6",
       "libroId": 6,
       "usuarioSolicitanteId": 5,
       "usuarioPropietarioId": 6,
@@ -510,5 +510,6 @@
       "estado": "Pendiente",
       "fechaSolicitud": "2026-11-11"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
