@@ -33,7 +33,7 @@ export class CrFormularioValoracion implements OnInit {
   calificaciones = [1, 2, 3, 4, 5];
 
   modoEdicion = false;
-  idValoracion: number | null = null;
+  idValoracion: number | string | null = null;
   guardando = signal(false);
   errorGeneral = signal('');
   exito = signal('');
@@ -71,7 +71,7 @@ export class CrFormularioValoracion implements OnInit {
     if (idParam) {
       // Modo edición: carga la valoración existente
       this.modoEdicion = true;
-      this.idValoracion = Number(idParam);
+      this.idValoracion = idParam;
       this.comunidadService.getValoracion(this.idValoracion).subscribe({
         next: (v) => {
           if (v.usuarioEvaluadorId !== this.comunidadService.usuarioActualId) {
