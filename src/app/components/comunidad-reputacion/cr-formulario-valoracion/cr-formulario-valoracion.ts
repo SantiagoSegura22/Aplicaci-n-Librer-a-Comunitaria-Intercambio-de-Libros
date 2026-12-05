@@ -5,11 +5,19 @@ import { ComunidadService } from '../../../services/ComunidadService';
 import { Usuario } from '../../../models/Usuario';
 import { ValoracionUsuario } from '../../../models/ValoracionUsuario';
 import { Alerta } from '../../shared/alerta/alerta';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatSelectModule } from '@angular/material/select';
 
 type Campo = 'usuarioEvaluadoId' | 'calificacion' | 'tipoExperiencia' | 'comentario' | 'fecha';
 
 @Component({
-  imports: [ReactiveFormsModule, RouterLink, Alerta],
+  imports: [ReactiveFormsModule, RouterLink, Alerta, 
+    MatButtonModule, MatCardModule, MatFormFieldModule,
+    MatInputModule, MatRadioModule, MatSelectModule,],
   selector: 'app-cr-formulario-valoracion',
   styleUrl: './cr-formulario-valoracion.css',
   templateUrl: './cr-formulario-valoracion.html',
