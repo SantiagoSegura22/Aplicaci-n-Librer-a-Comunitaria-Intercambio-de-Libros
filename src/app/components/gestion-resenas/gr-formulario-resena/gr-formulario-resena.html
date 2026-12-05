@@ -1,0 +1,115 @@
+<div class="form-page">
+  <!-- Enlace de retorno al listado -->
+  <a routerLink="/gestion-resenas" class="volver">
+    <i class="fa-solid fa-arrow-left"></i> Volver a reseñas
+  </a>
+
+  <!-- Titulo dinamico del formulario -->
+  <h1>{{ modoEdicion ? 'Editar reseña' : 'Nueva reseña' }}</h1>
+
+  <!-- Alertas de error y exito -->
+  <app-alerta tipo="error" [mensaje]="errorGeneral()" />
+  <app-alerta tipo="exito" [mensaje]="exito()" />
+
+  <!-- Formulario reactivo de resena -->
+  <form [formGroup]="form" (ngSubmit)="guardar()" class="form-resena" novalidate>
+    <!-- Campo de seleccion de libro -->
+    <div class="campo">
+      <label for="libro">Libro</label>
+      @if (!modoEdicion) {
+        <input
+          type="search"
+          class="buscador-libro"
+          placeholder="Buscar libro por título o autor..."
+          (input)="filtrarLibros($event)"
+        />
+      }
+      <select id="libro" formControlName="libroId">
+        <option [ngValue]="null" disabled>Selecciona un libro</option>
+        @for (l of librosFiltrados(); track l.id) {
+          <option [ngValue]="l.id">{{ l.titulo }} - {{ l.autor }}</option>
+        }
+      </select>
+      @if (mensajeCampo('libroId'); as msg) {
+        <small class="campo-error">{{ msg }}</small>
+      }
+    </div>
+
+    <!-- Selector de calificacion por estrellas -->
+    <div class="campo">
+      <span class="etiqueta">Calificación</span>
+      <div class="calificacion-opciones">
+        @for (n of calificaciones; track n) {
+          <label class="opcion-estrella" [class.activa]="form.controls.calificacion.value === n">
+            <input type="radio" formControlName="calificacion" [value]="n" />
+            {{ n }} ★
+          </label>
+        }
+      </div>
+      @if (mensajeCampo('calificacion'); as msg) {
+        <small class="campo-error">{{ msg }}</small>
+      }
+    </div>
+
+    <!-- Campo de titulo con contador -->
+    <div class="campo">
+      <label for="titulo">Título de la reseña</label>
+      <input
+        id="titulo"
+        type="text"
+        formControlName="titulo"
+        placeholder="Resume tu opinión en una frase..."
+      />
+      <small class="contador">{{ form.controls.titulo.value?.length ?? 0 }}/80</small>
+      @if (mensajeCampo('titulo'); as msg) {
+        <small class="campo-error">{{ msg }}</small>
+      }
+    </div>
+
+    <!-- Area de texto para comentario -->
+    <div class="campo">
+      <label for="comentario">Comentario</label>
+      <textarea
+        id="comentario"
+        rows="4"
+        formControlName="comentario"
+        placeholder="Cuenta qué te pareció el libro..."
+      ></textarea>
+      <small class="contador">{{ form.controls.comentario.value?.length ?? 0 }}/300</small>
+      @if (mensajeCampo('comentario'); as msg) {
+        <small class="campo-error">{{ msg }}</small>
+      }
+    </div>
+
+    <!-- Selector desplegable de usuario -->
+    <div class="campo">
+      <label for="usuario">Usuario</label>
+      <select id="usuario" formControlName="usuarioId">
+        <option [ngValue]="null" disabled>Selecciona un usuario</option>
+        @for (u of usuarios(); track u.id) {
+          <option [ngValue]="u.id">{{ u.nombre }}</option>
+        }
+      </select>
+      @if (mensajeCampo('usuarioId'); as msg) {
+        <small class="campo-error">{{ msg }}</small>
+      }
+    </div>
+
+    <!-- Campo de fecha limite hoy -->
+    <div class="campo">
+      <label for="fecha">Fecha de la reseña</label>
+      <input id="fecha" type="date" formControlName="fecha" [max]="hoy" />
+      @if (mensajeCampo('fecha'); as msg) {
+        <small class="campo-error">{{ msg }}</small>
+      }
+    </div>
+
+    <!-- Botones de guardar y cancelar -->
+    <div class="acciones">
+      <button type="submit" [disabled]="guardando()">
+        {{ modoEdicion ? 'Guardar cambios' : 'Guardar reseña' }}
+      </button>
+      <a routerLink="/gestion-resenas" class="cancelar">Cancelar</a>
+    </div>
+  </form>
+</div>

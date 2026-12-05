@@ -1,0 +1,125 @@
+/* Enlace para regresar a resenas */
+.volver {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #244d3b;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+h1 {
+  margin: 0 0 16px;
+  color: #2b302d;
+}
+
+/* Contenedor principal del formulario */
+.form-resena {
+  max-width: 560px;
+  padding: 24px;
+  background: linear-gradient(to right, #f0e8d4, #f8f3e6);
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Agrupacion vertical de cada campo */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+label,
+.etiqueta {
+  font-weight: 600;
+  color: #6e6359;
+}
+
+.buscador-libro {
+  margin-bottom: 4px;
+}
+
+/* Estilos base para entradas de texto */
+select,
+textarea,
+input[type='text'],
+input[type='search'],
+input[type='date'] {
+  padding: 9px 14px;
+  border: 1px solid #d0c9b8;
+  border-radius: 10px;
+  background-color: #faf7f0;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: #2b302d;
+  outline: none;
+}
+
+/* Resalte de borde al enfocar */
+select:focus,
+textarea:focus,
+input[type='text']:focus,
+input[type='search']:focus,
+input[type='date']:focus {
+  border-color: #244d3b;
+}
+
+/* Contenedor flexible de botones de estrellas */
+.calificacion-opciones {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Boton individual de puntuacion */
+.opcion-estrella {
+  padding: 8px 14px;
+  border: 1px solid #d0c9b8;
+  border-radius: 10px;
+  background-color: #faf7f0;
+  color: #2b302d;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Oculta el radio button nativo */
+.opcion-estrella input {
+  display: none;
+}
+
+/* Estilo de estrella seleccionada */
+.opcion-estrella.activa {
+  background-color: #244d3b;
+  border-color: #244d3b;
+  color: #f8f3e6;
+}
+
+/* Mensaje de error de validacion */
+.campo-error {
+  color: #a33a3a;
+  font-weight: 600;
+}
+
+/* Contador de caracteres alineado a la derecha */
+.contador {
+  align-self: flex-end;
+  color: #6e6359;
+}
+
+/* Contenedor de botones guardar y cancelar */
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Enlace para cancelar y salir */
+.cancelar {
+  color: #6e6359;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.cancelar:hover {
+  text-decoration: underline;
+}

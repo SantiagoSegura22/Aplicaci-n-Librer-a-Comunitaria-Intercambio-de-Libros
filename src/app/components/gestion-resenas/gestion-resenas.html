@@ -1,220 +1,109 @@
 <div class="resenas-page">
-
-  <!-- encabezado con titulo y boton de crear -->
   <div class="resenas-header">
-    <h1>Gestion de Resenas</h1>
-    <button (click)="abrirCrear()">
-      <i class="fa-solid fa-plus"></i>&nbsp;&nbsp;Nueva Resena
-    </button>
+    <h1>Gestión de Reseñas</h1>
+    <div class="resenas-acciones">
+      <a routerLink="/gestion-resenas/mis-resenas" class="boton-enlace">Mis reseñas</a>
+      <a routerLink="/gestion-resenas/nueva" class="boton-enlace">Nueva reseña</a>
+    </div>
   </div>
 
-  <!-- barra de busqueda y filtros -->
+  <!-- Alertas de error y exito -->
+  <app-alerta tipo="error" [mensaje]="error()" />
+  <app-alerta tipo="exito" [mensaje]="exito()" [cerrable]="true" (cerrar)="exito.set('')" />
+
+  <!-- Barra de busqueda y filtros -->
   <div class="resenas-filtros">
-    <input type="search" placeholder="Buscar por titulo del libro..." class="filtro-buscar" />
+    <input
+      type="search"
+      class="filtro-buscar"
+      placeholder="Buscar por título del libro..."
+      (input)="buscar($event)"
+    />
 
-    <select class="filtro-select">
+    <!-- Filtro desplegable por libro -->
+    <select class="filtro-select" (change)="filtrarPorLibro($event)">
+      <option value="">Todos los libros</option>
+      @for (libro of libros(); track libro.id) {
+        <option [value]="libro.id">{{ libro.titulo }}</option>
+      }
+    </select>
+
+    <!-- Filtro desplegable por categoria -->
+    <select class="filtro-select" (change)="filtrarPorCategoria($event)">
+      <option value="">Todas las categorías</option>
+      @for (cat of categorias(); track cat.id) {
+        <option [value]="cat.id">{{ cat.nombre }}</option>
+      }
+    </select>
+
+    <!-- Filtro desplegable por estrellas -->
+    <select class="filtro-select" (change)="filtrarPorCalificacion($event)">
       <option value="">Todas las calificaciones</option>
-      <option value="5">&#9733;&#9733;&#9733;&#9733;&#9733; (5)</option>
-      <option value="4">&#9733;&#9733;&#9733;&#9733; (4)</option>
-      <option value="3">&#9733;&#9733;&#9733; (3)</option>
-      <option value="2">&#9733;&#9733; (2)</option>
-      <option value="1">&#9733; (1)</option>
-    </select>
-
-    <select class="filtro-select">
-      <option value="">Todas las categorias</option>
-      <option value="novela">Novela</option>
-      <option value="fantasia">Fantasia</option>
-      <option value="historia">Historia</option>
+      <option value="5">★★★★★ 5</option>
+      <option value="4">★★★★☆ 4</option>
+      <option value="3">★★★☆☆ 3</option>
+      <option value="2">★★☆☆☆ 2</option>
+      <option value="1">★☆☆☆☆ 1</option>
     </select>
   </div>
 
-  <!-- promedio general de calificaciones -->
-  <div class="resenas-promedio">
-    <span class="promedio-label">Promedio general:</span>
-    <span class="estrellas-display">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
-    <span class="promedio-valor">4.2 / 5</span>
-    <span class="promedio-total">&nbsp;(24 resenas)</span>
-  </div>
+  <!-- Estados de carga y contenido -->
+  @if (cargando()) {
+    <p class="mensaje">Cargando reseñas...</p>
+  } @else {
 
-  <!-- grid de cards de resenas -->
-  <div class="resenas-grid">
-
-    <!-- card de resena estatica de ejemplo -->
-    <div class="resena-card">
-      <div class="resena-card__header">
-        <div class="resena-card__libro-info">
-          <strong class="resena-card__libro-titulo">El Principito</strong>
-          <span class="resena-card__usuario">por Juan Perez</span>
-        </div>
-        <div class="resena-card__calificacion">
-          <span class="estrellas-display">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-        </div>
-      </div>
-
-      <h3 class="resena-card__titulo">Una obra que nunca envejece</h3>
-      <p class="resena-card__comentario">
-        Un libro corto pero lleno de reflexiones profundas sobre la vida y las relaciones humanas.
-        Totalmente recomendado para cualquier edad.
-      </p>
-
-      <div class="resena-card__footer">
-        <span class="resena-card__fecha">
-          <i class="fa-regular fa-calendar"></i> 12/11/2024
+    <div class="resenas-promedio">
+      <span class="promedio-label">Promedio de calificaciones:</span>
+      @if (resenasFiltradas().length > 0) {
+        <span class="estrellas-display">{{ estrellas(promedioGeneral()) }}</span>
+        <span class="promedio-valor">{{ promedioGeneral().toFixed(1) }} / 5</span>
+        <span class="promedio-total">
+          {{ resenasFiltradas().length === 1 ? '1 reseña' : resenasFiltradas().length + ' reseñas' }}
         </span>
-        <div class="botones-crud">
-          <button class="editar" (click)="abrirEditar()">
-            <i class="fa-solid fa-pencil"></i>
-          </button>
-          <button class="borrar">
-            <i class="fa-solid fa-trash-can"></i>
-          </button>
-        </div>
-      </div>
+      } @else {
+        <span class="promedio-total">Sin reseñas para mostrar</span>
+      }
     </div>
 
-    <!-- segunda card de ejemplo -->
-    <div class="resena-card">
-      <div class="resena-card__header">
-        <div class="resena-card__libro-info">
-          <strong class="resena-card__libro-titulo">Cien Anos de Soledad</strong>
-          <span class="resena-card__usuario">por Maria Lopez</span>
-        </div>
-        <div class="resena-card__calificacion">
-          <span class="estrellas-display">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
-        </div>
+    @if (resenasFiltradas().length === 0) {
+      <p class="mensaje">No se encontraron reseñas con los filtros seleccionados.</p>
+    } @else {
+      <div class="resenas-grid">
+        @for (r of resenasFiltradas(); track r.id) {
+          <app-gr-tarjeta-resena
+            [resena]="r"
+            [tituloLibro]="tituloLibro(r.libroId)"
+            [imagenLibro]="imagenLibro(r.libroId)"
+            [categoriaLibro]="nombreCategoriaLibro(r.libroId)"
+            [nombreUsuario]="nombreUsuario(r.usuarioId)"
+          >
+            <!-- Acciones solo para resenas propias -->
+            @if (esMia(r)) {
+              <a [routerLink]="['/gestion-resenas', r.id, 'editar']" class="accion-editar" title="Editar">
+                <i class="fa-solid fa-pencil"></i>
+              </a>
+              <button
+                type="button"
+                class="accion-eliminar"
+                title="Eliminar"
+                (click)="resenaAEliminar.set(r)"
+              >
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            }
+          </app-gr-tarjeta-resena>
+        }
       </div>
+    }
+  }
 
-      <h3 class="resena-card__titulo">Magico pero denso</h3>
-      <p class="resena-card__comentario">
-        Una narrativa increiblemente rica, aunque requiere concentracion para seguir el hilo.
-        Vale cada pagina.
-      </p>
-
-      <div class="resena-card__footer">
-        <span class="resena-card__fecha">
-          <i class="fa-regular fa-calendar"></i> 03/10/2024
-        </span>
-        <div class="botones-crud">
-          <button class="editar" (click)="abrirEditar()">
-            <i class="fa-solid fa-pencil"></i>
-          </button>
-          <button class="borrar">
-            <i class="fa-solid fa-trash-can"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- tercera card de ejemplo -->
-    <div class="resena-card">
-      <div class="resena-card__header">
-        <div class="resena-card__libro-info">
-          <strong class="resena-card__libro-titulo">1984</strong>
-          <span class="resena-card__usuario">por Carlos Ruiz</span>
-        </div>
-        <div class="resena-card__calificacion">
-          <span class="estrellas-display">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-        </div>
-      </div>
-
-      <h3 class="resena-card__titulo">Distopia que se siente real</h3>
-      <p class="resena-card__comentario">
-        Orwell logra crear un mundo aterrador que hace reflexionar sobre la libertad y el control.
-        Una lectura obligatoria.
-      </p>
-
-      <div class="resena-card__footer">
-        <span class="resena-card__fecha">
-          <i class="fa-regular fa-calendar"></i> 20/09/2024
-        </span>
-        <div class="botones-crud">
-          <button class="editar" (click)="abrirEditar()">
-            <i class="fa-solid fa-pencil"></i>
-          </button>
-          <button class="borrar">
-            <i class="fa-solid fa-trash-can"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
+  <!-- Modal de confirmacion antes de borrar -->
+  <app-dialogo-confirmacion
+    [abierto]="resenaAEliminar() !== null"
+    titulo="Eliminar reseña"
+    mensaje="¿Seguro que quieres eliminar esta reseña? Esta acción no se puede deshacer."
+    textoConfirmar="Eliminar"
+    (confirmar)="confirmarEliminar()"
+    (cancelar)="resenaAEliminar.set(null)"
+  />
 </div>
-
-<!-- formulario en modal, reutiliza el patron de CrDetalleLibro -->
-@if (mostrarFormulario()) {
-  <div class="modal-fondo" (click)="cerrarFormulario()">
-    <div class="modal-contenido resena-form-modal" (click)="$event.stopPropagation()">
-
-      <h2>{{ modoFormulario() === 'crear' ? 'Nueva Resena' : 'Editar Resena' }}</h2>
-      <hr class="form-divider" />
-
-      <form class="resena-form">
-
-        <!-- libro: select con buscador -->
-        <div class="form-grupo">
-          <label for="libro">Libro</label>
-          <select id="libro">
-            <option value="">Selecciona un libro...</option>
-            <option>El Principito</option>
-            <option>Cien Anos de Soledad</option>
-            <option>1984</option>
-          </select>
-        </div>
-
-        <!-- calificacion: estrellas clickeables (solo visual) -->
-        <div class="form-grupo">
-          <label>Calificacion</label>
-          <div class="estrellas-input">
-            <span class="estrella-btn">&#9733;</span>
-            <span class="estrella-btn">&#9733;</span>
-            <span class="estrella-btn">&#9733;</span>
-            <span class="estrella-btn">&#9734;</span>
-            <span class="estrella-btn">&#9734;</span>
-          </div>
-        </div>
-
-        <!-- titulo de la resena -->
-        <div class="form-grupo">
-          <label for="titulo">Titulo de la resena</label>
-          <input type="text" id="titulo" placeholder="Escribe un titulo..." />
-        </div>
-
-        <!-- comentario: area de texto -->
-        <div class="form-grupo">
-          <label for="comentario">Comentario</label>
-          <textarea id="comentario" rows="4" placeholder="Escribe tu opinion sobre el libro..."></textarea>
-        </div>
-
-        <!-- usuario: lista desplegable -->
-        <div class="form-grupo">
-          <label for="usuario">Usuario</label>
-          <select id="usuario">
-            <option value="">Selecciona un usuario...</option>
-            <option>Juan Perez</option>
-            <option>Maria Lopez</option>
-            <option>Carlos Ruiz</option>
-          </select>
-        </div>
-
-        <!-- fecha -->
-        <div class="form-grupo">
-          <label for="fecha">Fecha</label>
-          <input type="date" id="fecha" />
-        </div>
-
-        <div class="botones-detalle">
-          <button type="submit">
-            <i class="fa-solid fa-floppy-disk"></i>&nbsp; Guardar
-          </button>
-          <button type="button" class="btn-cancelar" (click)="cerrarFormulario()">
-            Cancelar
-          </button>
-        </div>
-
-      </form>
-    </div>
-  </div>
-}

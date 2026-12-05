@@ -1,0 +1,36 @@
+<div class="resena-card">
+  <!-- Encabezado con libro y calificacion -->
+  <div class="resena-card__header">
+    <div class="resena-card__libro-bloque">
+      @if (imagenLibro) {
+        <img [src]="imagenLibro" [alt]="tituloLibro" class="resena-card__miniatura" />
+      }
+      <!-- Datos del libro y usuario -->
+      <div class="resena-card__libro-info">
+        <strong class="resena-card__libro-titulo">{{ tituloLibro }}</strong>
+        @if (categoriaLibro) {
+          <span class="resena-card__categoria">{{ categoriaLibro }}</span>
+        }
+        <span class="resena-card__usuario">por {{ nombreUsuario }}</span>
+      </div>
+    </div>
+    <!-- Estrellas de la calificacion -->
+    <div class="resena-card__calificacion">
+      <span class="estrellas">{{ estrellas(resena.calificacion) }}</span>
+    </div>
+  </div>
+
+  <!-- Titulo y comentario de resena -->
+  <h3 class="resena-card__titulo">{{ resena.titulo }}</h3>
+  <p class="resena-card__comentario">{{ resena.comentario }}</p>
+
+  <!-- Pie con fecha y botones -->
+  <div class="resena-card__footer">
+    <span class="resena-card__fecha">
+      <i class="fa-regular fa-calendar"></i> {{ resena.fecha }}
+    </span>
+    <div class="resena-card__acciones">
+      <ng-content></ng-content>
+    </div>
+  </div>
+</div>

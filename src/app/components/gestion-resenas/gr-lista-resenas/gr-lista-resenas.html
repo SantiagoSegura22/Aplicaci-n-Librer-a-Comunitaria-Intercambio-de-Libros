@@ -1,0 +1,77 @@
+<div class="resenas-lista-page">
+  <!-- Enlace para regresar -->
+  <a routerLink="/gestion-resenas" class="volver">
+    <i class="fa-solid fa-arrow-left"></i> Volver a reseñas
+  </a>
+
+  <!-- Encabezado -->
+  <div class="resenas-lista-header">
+    <h1>Mis reseñas</h1>
+    <a routerLink="/gestion-resenas/nueva" class="boton-enlace">
+      <i class="fa-solid fa-plus"></i> Nueva reseña
+    </a>
+  </div>
+
+  <!-- Alertas -->
+  <app-alerta tipo="error" [mensaje]="errorGeneral()" />
+  <app-alerta tipo="exito" [mensaje]="exito()" [cerrable]="true" (cerrar)="exito.set('')" />
+
+  <!-- Buscador de resenas del usuario -->
+  <div class="resenas-lista-filtros">
+    <input
+      type="search"
+      class="filtro-buscar"
+      placeholder="Buscar por libro, título o comentario..."
+      (input)="buscar($event)"
+    />
+  </div>
+
+  <!-- Estados de carga y tabla -->
+  @if (cargando()) {
+    <p class="mensaje">Cargando reseñas...</p>
+  } @else if (resenasFiltradas().length === 0) {
+    <p class="mensaje">No se encontraron reseñas.</p>
+  } @else {
+    <!-- Tabla responsiva con mis resenas -->
+    <div class="tabla-contenedor">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Libro</th>
+            <th>Calificación</th>
+            <th>Título</th>
+            <th>Comentario</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of resenasFiltradas(); track r.id) {
+            <tr>
+              <td>{{ tituloLibro(r.libroId) }}</td>
+              <td class="estrellas">{{ estrellas(r.calificacion) }}</td>
+              <td>{{ r.titulo }}</td>
+              <td>{{ r.comentario }}</td>
+              <td>{{ r.fecha }}</td>
+              <!-- Botones de editar y eliminar -->
+              <td class="acciones">
+                <a [routerLink]="['/gestion-resenas', r.id, 'editar']" class="accion-editar">Editar</a>
+                <button type="button" class="accion-eliminar" (click)="resenaAEliminar.set(r)">Eliminar</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <!-- Modal de confirmacion antes de borrar -->
+  <app-dialogo-confirmacion
+    [abierto]="resenaAEliminar() !== null"
+    titulo="Eliminar reseña"
+    mensaje="¿Seguro que quieres eliminar esta reseña? Esta acción no se puede deshacer."
+    textoConfirmar="Eliminar"
+    (confirmar)="confirmarEliminar()"
+    (cancelar)="resenaAEliminar.set(null)"
+  />
+</div>
