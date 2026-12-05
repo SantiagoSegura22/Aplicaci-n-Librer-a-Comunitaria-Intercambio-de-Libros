@@ -32,7 +32,7 @@
                 <div class="botones-crud">
                     <button class="ver" (click)="abrirDetalleLibro(libro)"><i class="fa-solid fa-eye"></i></button>
                     <button class="editar"><i class="fa-solid fa-pencil"></i></button>
-                    <button class="borrar"><i class="fa-solid fa-trash-can"></i></button>
+                    <button class="borrar" (click)="eliminarLibro(libro)"><i class="fa-solid fa-trash-can"></i></button>
                 </div>
             </div>
             }
@@ -41,6 +41,7 @@
 </div>
 @if (mostrarDetalle() && libroSeleccionado()) {
   <app-cr-detalle-libro
+    class="sin-solicitar"
     [libro]="libroSeleccionado()!"
     [areaTematica]="obtenerAreaTematica(libroSeleccionado()!.areaTematicaId)"
     (cerrarModal)="cerrarDetalleLibro()"

@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output, signal } from '@angular/core';
-import { Libro } from '../../models/Libro';
-import { AreasT } from '../../models/AreasT';
+import { Libro } from '../../../models/Libro';
+import { AreasT } from '../../../models/AreasT';
 
 @Component({
   imports: [],

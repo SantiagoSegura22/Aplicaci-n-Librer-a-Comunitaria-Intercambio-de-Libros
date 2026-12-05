@@ -5,15 +5,27 @@ import { Libro } from "../models/Libro";
 
 
 @Injectable({
-    providedIn:'root',
+    providedIn: 'root',
 })
 
-export class InicioService{
-    private LibreriaInicioUrl =  'http://localhost:3000/libros'
+export class InicioService {
+    private LibreriaInicioUrl = 'http://localhost:3000/libros'
 
-    constructor(private http: HttpClient){}
+    constructor(private http: HttpClient) { }
 
-    getLibros(): Observable<Libro[]>{
+    getLibros(): Observable<Libro[]> {
         return this.http.get<Libro[]>(this.LibreriaInicioUrl);
     }
-}
+    
+    addLibro(libro: Omit<Libro, 'id'>): Observable<Libro> {
+        return this.http.post<Libro>(this.LibreriaInicioUrl, libro);
+    }
+
+    updateLibro(libro: Libro): Observable<Libro> {
+        return this.http.put<Libro>(`${this.LibreriaInicioUrl}/${libro.id}`, libro);
+    }
+
+    deleteLibro(id: number): Observable<void> {
+        return this.http.delete<void>(`${this.LibreriaInicioUrl}/${id}`);
+    }
+}   
