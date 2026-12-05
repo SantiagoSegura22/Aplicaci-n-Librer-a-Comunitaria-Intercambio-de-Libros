@@ -11,94 +11,40 @@ h1 {
   color: #2b302d;
 }
 
-.form-valoracion {
-  max-width: 560px;
-  padding: 24px;
-  background: linear-gradient(to right, #f0e8d4, #f8f3e6);
-  border-radius: 18px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+.form-card {
+  max-width: 600px;
+}
+
+.campo-completo {
+  width: 100%;
 }
 
 .campo {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
-label,
 .etiqueta {
-  font-weight: 600;
-  color: #6e6359;
+  font-weight: 500;
+  color: #6E6359;
 }
 
-select,
-textarea,
-input[type='date'] {
-  padding: 9px 14px;
-  border: 1px solid #d0c9b8;
-  border-radius: 10px;
-  background-color: #faf7f0;
-  font-family: inherit;
-  font-size: 0.95rem;
-  color: #2b302d;
-  outline: none;
-}
-
-select:focus,
-textarea:focus,
-input[type='date']:focus {
-  border-color: #244d3b;
-}
-
-.calificacion-opciones {
+.calificacion-grupo {
   display: flex;
-  gap: 8px;
   flex-wrap: wrap;
-}
-
-.opcion-estrella {
-  padding: 8px 14px;
-  border: 1px solid #d0c9b8;
-  border-radius: 10px;
-  background-color: #faf7f0;
-  color: #2b302d;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.opcion-estrella input {
-  display: none;
-}
-
-.opcion-estrella.activa {
-  background-color: #244d3b;
-  border-color: #244d3b;
-  color: #f8f3e6;
+  gap: 4px;
 }
 
 .campo-error {
-  color: #a33a3a;
-  font-weight: 600;
-}
-
-.contador {
-  align-self: flex-end;
-  color: #6e6359;
+  color: var(--mat-sys-error, #a33a3a);
+  font-weight: 500;
 }
 
 .acciones {
   display: flex;
   align-items: center;
-  gap: 16px;
-}
-
-.cancelar {
-  color: #6e6359;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.cancelar:hover {
-  text-decoration: underline;
+  gap: 12px;
+  margin-top: 8px;
 }

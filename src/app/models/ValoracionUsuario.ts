@@ -1,5 +1,5 @@
 export interface ValoracionUsuario {
-  id?: number;
+  id?: number | string;
   usuarioEvaluadoId: number;
   usuarioEvaluadorId: number;
   calificacion: number;

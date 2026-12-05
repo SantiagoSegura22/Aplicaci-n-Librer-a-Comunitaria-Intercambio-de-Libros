@@ -1,8 +1,10 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { UsuarioReputacion } from '../../../models/UsuarioReputacion';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
-  imports: [],
+  imports: [MatCardModule, MatButtonModule],
   selector: 'app-cr-lista-usuarios',
   styleUrl: './cr-lista-usuarios.css',
   templateUrl: './cr-lista-usuarios.html',

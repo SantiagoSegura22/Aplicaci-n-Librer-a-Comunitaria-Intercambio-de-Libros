@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { ComunidadService } from '../../../services/ComunidadService';
@@ -7,14 +7,16 @@ import { Libro } from '../../../models/Libro';
 import { ValoracionUsuario } from '../../../models/ValoracionUsuario';
 import { Alerta } from '../../shared/alerta/alerta';
 import { DialogoConfirmacion } from '../../shared/dialogo-confirmacion/dialogo-confirmacion';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
-  imports: [RouterLink, Alerta, DialogoConfirmacion],
+  imports: [RouterLink, Alerta, DialogoConfirmacion, MatCardModule, MatButtonModule],
   selector: 'app-cr-perfil-usuario',
   styleUrl: './cr-perfil-usuario.css',
   templateUrl: './cr-perfil-usuario.html',
 })
-export class CrPerfilUsuario {
+export class CrPerfilUsuario implements OnInit {
   private route = inject(ActivatedRoute);
   private comunidadService = inject(ComunidadService);
 

@@ -8,71 +8,62 @@
   <app-alerta tipo="error" [mensaje]="errorGeneral()" />
   <app-alerta tipo="exito" [mensaje]="exito()" />
 
-  <form [formGroup]="form" (ngSubmit)="guardar()" class="form-valoracion" novalidate>
-    <div class="campo">
-      <label for="usuario">Usuario a valorar</label>
-      <select id="usuario" formControlName="usuarioEvaluadoId">
-        <option [ngValue]="null" disabled>Selecciona un usuario</option>
-        @for (u of usuarios(); track u.id) {
-          <option [ngValue]="u.id">{{ u.nombre }}</option>
-        }
-      </select>
-      @if (mensajeCampo('usuarioEvaluadoId'); as msg) {
-        <small class="campo-error">{{ msg }}</small>
-      }
-    </div>
+  <mat-card appearance="outlined" class="form-card">
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+        <mat-form-field appearance="outline" class="campo-completo">
+          <mat-label>Usuario a valorar</mat-label>
+          <mat-select formControlName="usuarioEvaluadoId">
+            @for (u of usuariosValorables(); track u.id) {
+              <mat-option [value]="u.id">{{ u.nombre }}</mat-option>
+            }
+          </mat-select>
+          <mat-error>{{ mensajeCampo('usuarioEvaluadoId') }}</mat-error>
+        </mat-form-field>
 
-    <div class="campo">
-      <span class="etiqueta">Calificación</span>
-      <div class="calificacion-opciones">
-        @for (n of calificaciones; track n) {
-          <label class="opcion-estrella" [class.activa]="form.controls.calificacion.value === n">
-            <input type="radio" formControlName="calificacion" [value]="n" />
-            {{ n }} ★
-          </label>
-        }
-      </div>
-      @if (mensajeCampo('calificacion'); as msg) {
-        <small class="campo-error">{{ msg }}</small>
-      }
-    </div>
+        <div class="campo">
+          <span class="etiqueta">Calificación</span>
+          <mat-radio-group formControlName="calificacion" class="calificacion-grupo" aria-label="Calificación">
+            @for (n of calificaciones; track n) {
+              <mat-radio-button [value]="n">{{ n }} ★</mat-radio-button>
+            }
+          </mat-radio-group>
+          @if (mensajeCampo('calificacion'); as msg) {
+            <small class="campo-error">{{ msg }}</small>
+          }
+        </div>
 
-    <div class="campo">
-      <label for="tipo">Tipo de experiencia</label>
-      <select id="tipo" formControlName="tipoExperiencia">
-        <option value="" disabled>Selecciona el tipo</option>
-        @for (t of tiposExperiencia; track t) {
-          <option [value]="t">{{ t }}</option>
-        }
-      </select>
-      @if (mensajeCampo('tipoExperiencia'); as msg) {
-        <small class="campo-error">{{ msg }}</small>
-      }
-    </div>
+        <mat-form-field appearance="outline" class="campo-completo">
+          <mat-label>Tipo de experiencia</mat-label>
+          <mat-select formControlName="tipoExperiencia">
+            @for (t of tiposExperiencia; track t) {
+              <mat-option [value]="t">{{ t }}</mat-option>
+            }
+          </mat-select>
+          <mat-error>{{ mensajeCampo('tipoExperiencia') }}</mat-error>
+        </mat-form-field>
 
-    <div class="campo">
-      <label for="comentario">Comentario</label>
-      <textarea id="comentario" rows="4" formControlName="comentario"
-        placeholder="Cuenta cómo fue tu experiencia..."></textarea>
-      <small class="contador">{{ form.controls.comentario.value?.length ?? 0 }}/300</small>
-      @if (mensajeCampo('comentario'); as msg) {
-        <small class="campo-error">{{ msg }}</small>
-      }
-    </div>
+        <mat-form-field appearance="outline" class="campo-completo">
+          <mat-label>Comentario</mat-label>
+          <textarea matInput rows="4" formControlName="comentario"
+            placeholder="Cuenta cómo fue tu experiencia..."></textarea>
+          <mat-hint align="end">{{ form.controls.comentario.value?.length ?? 0 }}/300</mat-hint>
+          <mat-error>{{ mensajeCampo('comentario') }}</mat-error>
+        </mat-form-field>
 
-    <div class="campo">
-      <label for="fecha">Fecha de la valoración</label>
-      <input id="fecha" type="date" formControlName="fecha" [max]="hoy" />
-      @if (mensajeCampo('fecha'); as msg) {
-        <small class="campo-error">{{ msg }}</small>
-      }
-    </div>
+        <mat-form-field appearance="outline" class="campo-completo">
+          <mat-label>Fecha de la valoración</mat-label>
+          <input matInput type="date" formControlName="fecha" [max]="hoy" />
+          <mat-error>{{ mensajeCampo('fecha') }}</mat-error>
+        </mat-form-field>
 
-    <div class="acciones">
-      <button type="submit" [disabled]="guardando()">
-        {{ modoEdicion ? 'Guardar cambios' : 'Guardar valoración' }}
-      </button>
-      <a routerLink="/comunidad-reputacion" class="cancelar">Cancelar</a>
-    </div>
-  </form>
+        <div class="acciones">
+          <button mat-flat-button type="submit" [disabled]="guardando()">
+            {{ modoEdicion ? 'Guardar cambios' : 'Guardar valoración' }}
+          </button>
+          <a mat-button routerLink="/comunidad-reputacion">Cancelar</a>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
 </div>

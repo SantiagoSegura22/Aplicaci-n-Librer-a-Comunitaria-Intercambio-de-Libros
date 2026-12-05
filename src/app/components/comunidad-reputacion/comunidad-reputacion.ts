@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Router, RouterLink} from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { ComunidadService } from '../../services/ComunidadService';
@@ -7,14 +7,17 @@ import { ValoracionUsuario } from '../../models/ValoracionUsuario';
 import { UsuarioReputacion } from '../../models/UsuarioReputacion';
 import { CrListaUsuarios } from './cr-lista-usuarios/cr-lista-usuarios';
 import { Alerta } from '../shared/alerta/alerta';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 
 @Component({
-  imports: [CrListaUsuarios, Alerta, RouterLink],
+  imports: [CrListaUsuarios, Alerta, RouterLink, MatButtonModule, MatFormFieldModule, MatInputModule],
   selector: 'app-comunidad-reputacion',
   styleUrl: './comunidad-reputacion.css',
   templateUrl: './comunidad-reputacion.html',
 })
-export class ComunidadReputacion {
+export class ComunidadReputacion implements OnInit {
   private comunidadService = inject(ComunidadService);
   private router = inject(Router);
   usuarios = signal<Usuario[]>([]);

@@ -321,7 +321,7 @@
       "disponibilidad": "Disponible",
       "fechaPublicacion": "2026-10-30"
     },
-      {
+    {
       "id": "12",
       "titulo": "Historia del Ecuador",
       "autor": "Enrique Ayala Mora",
@@ -407,7 +407,7 @@
       "usuarioEvaluadoId": 2,
       "usuarioEvaluadorId": 3,
       "calificacion": 4,
-      "comentario": "Fue muy waos huss huss huss",
+      "comentario": "Fue muy waos huss huss huss.",
       "tipoExperiencia": "Intercambio",
       "fecha": "2026-10-31",
       "id": "2"
@@ -447,6 +447,15 @@
       "comentario": "La coordinación tomó más tiempo del esperado.",
       "tipoExperiencia": "Donación",
       "fecha": "2026-11-04"
+    },
+    {
+      "usuarioEvaluadoId": 1,
+      "usuarioEvaluadorId": 3,
+      "calificacion": 5,
+      "comentario": "es pro y huss huss huss",
+      "tipoExperiencia": "Donación",
+      "fecha": "2026-12-05",
+      "id": "LWMMS5L"
     }
   ],
   "solicitudes": [

@@ -1,31 +1,44 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ComunidadService } from '../../../services/ComunidadService';
 import { Usuario } from '../../../models/Usuario';
 import { ValoracionUsuario } from '../../../models/ValoracionUsuario';
 import { Alerta } from '../../shared/alerta/alerta';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatSelectModule } from '@angular/material/select';
 
 type Campo = 'usuarioEvaluadoId' | 'calificacion' | 'tipoExperiencia' | 'comentario' | 'fecha';
 
 @Component({
-  imports: [ReactiveFormsModule, RouterLink, Alerta],
+  imports: [ReactiveFormsModule, RouterLink, Alerta, 
+    MatButtonModule, MatCardModule, MatFormFieldModule,
+    MatInputModule, MatRadioModule, MatSelectModule,],
   selector: 'app-cr-formulario-valoracion',
   styleUrl: './cr-formulario-valoracion.css',
   templateUrl: './cr-formulario-valoracion.html',
 })
-export class CrFormularioValoracion {
+export class CrFormularioValoracion implements OnInit {
   private fb = inject(FormBuilder);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private comunidadService = inject(ComunidadService);
 
   usuarios = signal<Usuario[]>([]);
+  // No se puede valorar a uno mismo: se excluye al usuario actual de la lista
+  usuariosValorables = computed(() =>
+    this.usuarios().filter((u) => u.id !== this.comunidadService.usuarioActualId)
+  );
+
   tiposExperiencia = ['Venta', 'Donación', 'Intercambio'];
   calificaciones = [1, 2, 3, 4, 5];
 
   modoEdicion = false;
-  idValoracion: number | null = null;
+  idValoracion: number | string | null = null;
   guardando = signal(false);
   errorGeneral = signal('');
   exito = signal('');
@@ -63,7 +76,7 @@ export class CrFormularioValoracion {
     if (idParam) {
       // Modo edición: carga la valoración existente
       this.modoEdicion = true;
-      this.idValoracion = Number(idParam);
+      this.idValoracion = idParam;
       this.comunidadService.getValoracion(this.idValoracion).subscribe({
         next: (v) => {
           if (v.usuarioEvaluadorId !== this.comunidadService.usuarioActualId) {
