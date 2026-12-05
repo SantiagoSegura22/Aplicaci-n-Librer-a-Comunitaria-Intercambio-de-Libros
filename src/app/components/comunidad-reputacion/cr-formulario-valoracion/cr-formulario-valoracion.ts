@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ComunidadService } from '../../../services/ComunidadService';
@@ -22,7 +22,7 @@ type Campo = 'usuarioEvaluadoId' | 'calificacion' | 'tipoExperiencia' | 'comenta
   styleUrl: './cr-formulario-valoracion.css',
   templateUrl: './cr-formulario-valoracion.html',
 })
-export class CrFormularioValoracion {
+export class CrFormularioValoracion implements OnInit {
   private fb = inject(FormBuilder);
   private route = inject(ActivatedRoute);
   private router = inject(Router);

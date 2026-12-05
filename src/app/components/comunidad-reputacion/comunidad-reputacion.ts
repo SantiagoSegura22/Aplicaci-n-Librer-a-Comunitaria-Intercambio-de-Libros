@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Router, RouterLink} from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { ComunidadService } from '../../services/ComunidadService';
@@ -17,7 +17,7 @@ import { MatInputModule } from '@angular/material/input';
   styleUrl: './comunidad-reputacion.css',
   templateUrl: './comunidad-reputacion.html',
 })
-export class ComunidadReputacion {
+export class ComunidadReputacion implements OnInit {
   private comunidadService = inject(ComunidadService);
   private router = inject(Router);
   usuarios = signal<Usuario[]>([]);

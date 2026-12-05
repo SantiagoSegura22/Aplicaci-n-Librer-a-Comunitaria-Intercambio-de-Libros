@@ -1,4 +1,4 @@
-import { Component, inject, signal, ViewChild } from '@angular/core';
+import { Component, inject, OnInit, signal, ViewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { MatButtonModule } from '@angular/material/button';
@@ -23,7 +23,7 @@ import { DialogoConfirmacion } from '../../shared/dialogo-confirmacion/dialogo-c
   styleUrl: './cr-lista-valoraciones.css',
   templateUrl: './cr-lista-valoraciones.html',
 })
-export class CrListaValoraciones {
+export class CrListaValoraciones implements OnInit {
   private comunidadService = inject(ComunidadService);
 
   usuarios = signal<Usuario[]>([]);

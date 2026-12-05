@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { ComunidadService } from '../../../services/ComunidadService';
@@ -16,7 +16,7 @@ import { MatCardModule } from '@angular/material/card';
   styleUrl: './cr-perfil-usuario.css',
   templateUrl: './cr-perfil-usuario.html',
 })
-export class CrPerfilUsuario {
+export class CrPerfilUsuario implements OnInit {
   private route = inject(ActivatedRoute);
   private comunidadService = inject(ComunidadService);
 
