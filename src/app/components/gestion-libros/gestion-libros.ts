@@ -6,7 +6,7 @@ import { areasTematicasServices } from '../../services/areasTematicasServices';
 import { CrDetalleLibro } from '../shared/cr-detalle-libro/cr-detalle-libro';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { CrConfirmar } from '../shared/cr-confirmar/cr-confirmar';
+import { CrConfirmar } from '../shared/cr-confirmar-eliminacion/cr-confirmar';
 
 @Component({
   imports: [CrDetalleLibro],
@@ -64,7 +64,7 @@ export class GestionLibros {
     const area = this.ListarAreas().find(a => Number(a.id) === Number(id));
     return area ? area.nombre : 'Sin área temática';
   }
-  
+
   eliminarLibro(libro: Libro): void {
   this.dialog
     .open(CrConfirmar, { data: { titulo: libro.titulo } })
