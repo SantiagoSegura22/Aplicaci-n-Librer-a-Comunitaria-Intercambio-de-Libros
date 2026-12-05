@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ComunidadService } from '../../../services/ComunidadService';
@@ -29,6 +29,11 @@ export class CrFormularioValoracion implements OnInit {
   private comunidadService = inject(ComunidadService);
 
   usuarios = signal<Usuario[]>([]);
+  // No se puede valorar a uno mismo: se excluye al usuario actual de la lista
+  usuariosValorables = computed(() =>
+    this.usuarios().filter((u) => u.id !== this.comunidadService.usuarioActualId)
+  );
+
   tiposExperiencia = ['Venta', 'Donación', 'Intercambio'];
   calificaciones = [1, 2, 3, 4, 5];
 

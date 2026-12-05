@@ -14,7 +14,7 @@
         <mat-form-field appearance="outline" class="campo-completo">
           <mat-label>Usuario a valorar</mat-label>
           <mat-select formControlName="usuarioEvaluadoId">
-            @for (u of usuarios(); track u.id) {
+            @for (u of usuariosValorables(); track u.id) {
               <mat-option [value]="u.id">{{ u.nombre }}</mat-option>
             }
           </mat-select>
