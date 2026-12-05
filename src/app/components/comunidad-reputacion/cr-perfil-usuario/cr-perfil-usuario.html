@@ -8,27 +8,31 @@
   } @else if (error()) {
     <app-alerta tipo="error" [mensaje]="error()" />
   } @else if (usuario(); as u) {
-    <div class="perfil-cabecera">
-      <img [src]="u.foto" [alt]="u.nombre" class="perfil-foto" />
-      <div class="perfil-datos">
-        <h1>{{ u.nombre }}</h1>
-        <p><i class="fa-solid fa-location-dot"></i> {{ u.ubicacion }}</p>
-        <p><i class="fa-solid fa-envelope"></i> {{ u.correo }}</p>
-        <p><i class="fa-solid fa-calendar"></i> Miembro desde {{ u.fechaRegistro }}</p>
-        <a routerLink="/comunidad-reputacion/valoracion/nueva" [queryParams]="{ usuario: u.id }" class="boton-valorar">
-          <i class="fa-solid fa-star"></i> Valorar a este usuario
-        </a>
-      </div>
-      <div class="perfil-reputacion">
-        @if (totalValoraciones() > 0) {
-          <span class="perfil-promedio">{{ promedio().toFixed(1) }}</span>
-          <span class="estrellas">{{ estrellas(promedio()) }}</span>
-          <span class="total">{{ totalValoraciones() }} valoraciones</span>
-        } @else {
-          <span class="total">Sin valoraciones todavía</span>
-        }
-      </div>
-    </div>
+    <mat-card appearance="outlined" class="perfil-cabecera">
+      <mat-card-content class="perfil-cabecera-contenido">
+        <img [src]="u.foto" [alt]="u.nombre" class="perfil-foto" />
+
+        <div class="perfil-datos">
+          <h1>{{ u.nombre }}</h1>
+          <p><i class="fa-solid fa-location-dot"></i> {{ u.ubicacion }}</p>
+          <p><i class="fa-solid fa-envelope"></i> {{ u.correo }}</p>
+          <p><i class="fa-solid fa-calendar"></i> Miembro desde {{ u.fechaRegistro }}</p>
+          <a mat-flat-button routerLink="/comunidad-reputacion/valoracion/nueva" [queryParams]="{ usuario: u.id }">
+            Valorar a este usuario
+          </a>
+        </div>
+
+        <div class="perfil-reputacion">
+          @if (totalValoraciones() > 0) {
+            <span class="perfil-promedio">{{ promedio().toFixed(1) }}</span>
+            <span class="estrellas">{{ estrellas(promedio()) }}</span>
+            <span class="total">{{ totalValoraciones() }} valoraciones</span>
+          } @else {
+            <span class="total">Sin valoraciones todavía</span>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
 
     <h2>Publicaciones</h2>
     @if (libros().length === 0) {
@@ -36,12 +40,16 @@
     } @else {
       <div class="libros-grid">
         @for (libro of libros(); track libro.id) {
-          <div class="libro-mini">
+          <mat-card appearance="outlined" class="libro-mini">
             <img [src]="libro.imagen" [alt]="libro.titulo" />
-            <h4>{{ libro.titulo }}</h4>
-            <p>{{ libro.tipoPublicacion }} ·
-              {{ libro.precio === 0 ? 'Gratuito' : '$' + libro.precio }}</p>
-          </div>
+            <mat-card-content>
+              <h4>{{ libro.titulo }}</h4>
+              <p>
+                {{ libro.tipoPublicacion }} ·
+                {{ libro.precio === 0 ? 'Gratuito' : '$' + libro.precio }}
+              </p>
+            </mat-card-content>
+          </mat-card>
         }
       </div>
     }
@@ -52,32 +60,38 @@
     } @else {
       <div class="valoraciones-lista">
         @for (v of valoraciones(); track v.id) {
-          <div class="valoracion-item">
-            <div class="valoracion-cabecera">
-              <strong>{{ nombreUsuario(v.usuarioEvaluadorId) }}</strong>
-              <span class="estrellas">{{ estrellas(v.calificacion) }}</span>
+          <mat-card appearance="outlined" class="valoracion-item">
+            <mat-card-content>
+              <div class="valoracion-cabecera">
+                <strong>{{ nombreUsuario(v.usuarioEvaluadorId) }}</strong>
+                <span class="estrellas">{{ estrellas(v.calificacion) }}</span>
+              </div>
+              <p class="valoracion-meta">{{ v.tipoExperiencia }} · {{ v.fecha }}</p>
+              <p>{{ v.comentario }}</p>
+
               @if (esMia(v)) {
                 <div class="valoracion-acciones">
-                  <a [routerLink]="['/comunidad-reputacion/valoracion', v.id, 'editar']" class="accion-editar">Editar</a>
-                  <button type="button" class="accion-eliminar" (click)="valoracionAEliminar.set(v)">Eliminar</button>
+                  <a mat-stroked-button [routerLink]="['/comunidad-reputacion/valoracion', v.id, 'editar']">Editar</a>
+                  <button mat-flat-button class="btn-eliminar" type="button" (click)="valoracionAEliminar.set(v)">
+                    Eliminar
+                  </button>
                 </div>
               }
-            </div>
-            <p class="valoracion-meta">{{ v.tipoExperiencia }} · {{ v.fecha }}</p>
-            <p>{{ v.comentario }}</p>
-          </div>
+            </mat-card-content>
+          </mat-card>
         }
       </div>
     }
   }
-</div>
-<app-alerta tipo="exito" [mensaje]="exito()" [cerrable]="true" (cerrar)="exito.set('')" />
 
-<app-dialogo-confirmacion
-  [abierto]="valoracionAEliminar() !== null"
-  titulo="Eliminar valoración"
-  mensaje="¿Seguro que quieres eliminar esta valoración? Esta acción no se puede deshacer."
-  textoConfirmar="Eliminar"
-  (confirmar)="confirmarEliminar()"
-  (cancelar)="valoracionAEliminar.set(null)"
-/>
+  <app-alerta tipo="exito" [mensaje]="exito()" [cerrable]="true" (cerrar)="exito.set('')" />
+
+  <app-dialogo-confirmacion
+    [abierto]="valoracionAEliminar() !== null"
+    titulo="Eliminar valoración"
+    mensaje="¿Seguro que quieres eliminar esta valoración? Esta acción no se puede deshacer."
+    textoConfirmar="Eliminar"
+    (confirmar)="confirmarEliminar()"
+    (cancelar)="valoracionAEliminar.set(null)"
+  />
+</div>

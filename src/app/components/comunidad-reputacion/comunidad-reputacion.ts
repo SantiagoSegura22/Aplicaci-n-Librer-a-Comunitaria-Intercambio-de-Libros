@@ -7,9 +7,12 @@ import { ValoracionUsuario } from '../../models/ValoracionUsuario';
 import { UsuarioReputacion } from '../../models/UsuarioReputacion';
 import { CrListaUsuarios } from './cr-lista-usuarios/cr-lista-usuarios';
 import { Alerta } from '../shared/alerta/alerta';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 
 @Component({
-  imports: [CrListaUsuarios, Alerta, RouterLink],
+  imports: [CrListaUsuarios, Alerta, RouterLink, MatButtonModule, MatFormFieldModule, MatInputModule],
   selector: 'app-comunidad-reputacion',
   styleUrl: './comunidad-reputacion.css',
   templateUrl: './comunidad-reputacion.html',

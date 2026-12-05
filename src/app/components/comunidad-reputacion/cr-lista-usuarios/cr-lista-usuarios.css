@@ -6,13 +6,11 @@
 
 .tarjeta-usuario {
   width: 220px;
-  padding: 20px 14px;
-  background: linear-gradient(160deg, #f8f1de 0%, #efe0c6 100%);
-  border: 1px solid #e0d2b2;
-  border-radius: 24px;
-  box-shadow: 0 2px 4px rgba(60, 50, 30, 0.12), 0 8px 20px rgba(60, 50, 30, 0.18);
-  box-sizing: border-box;
   text-align: center;
+}
+
+.tarjeta-contenido {
+  padding-top: 20px;
 }
 
 .tarjeta-usuario__foto {
@@ -40,7 +38,6 @@
   justify-content: center;
   align-items: center;
   gap: 6px;
-  margin-bottom: 14px;
   font-size: 0.9rem;
   color: #2b302d;
 }
@@ -53,6 +50,11 @@
 .total {
   color: #6E6359;
   font-size: 0.8rem;
+}
+
+.tarjeta-acciones {
+  justify-content: center;
+  padding-bottom: 16px;
 }
 
 .sin-resultados {

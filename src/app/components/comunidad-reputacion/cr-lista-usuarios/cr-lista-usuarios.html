@@ -3,25 +3,29 @@
 } @else {
   <div class="usuarios-grid">
     @for (usuario of usuarios; track usuario.id) {
-      <div class="tarjeta-usuario">
-        <img [src]="usuario.foto" [alt]="usuario.nombre" class="tarjeta-usuario__foto" />
-        <h3>{{ usuario.nombre }}</h3>
-        <p class="tarjeta-usuario__ubicacion">
-          <i class="fa-solid fa-location-dot"></i> {{ usuario.ubicacion }}
-        </p>
+      <mat-card appearance="outlined" class="tarjeta-usuario">
+        <mat-card-content class="tarjeta-contenido">
+          <img [src]="usuario.foto" [alt]="usuario.nombre" class="tarjeta-usuario__foto" />
+          <h3>{{ usuario.nombre }}</h3>
+          <p class="tarjeta-usuario__ubicacion">
+            <i class="fa-solid fa-location-dot"></i> {{ usuario.ubicacion }}
+          </p>
 
-        <div class="tarjeta-usuario__reputacion">
-          @if (usuario.totalValoraciones > 0) {
-            <span class="estrellas">{{ estrellas(usuario.promedio) }}</span>
-            <span class="promedio">{{ usuario.promedio.toFixed(1) }}</span>
-            <span class="total">({{ usuario.totalValoraciones }})</span>
-          } @else {
-            <span class="total">Sin valoraciones</span>
-          }
-        </div>
+          <div class="tarjeta-usuario__reputacion">
+            @if (usuario.totalValoraciones > 0) {
+              <span class="estrellas">{{ estrellas(usuario.promedio) }}</span>
+              <span class="promedio">{{ usuario.promedio.toFixed(1) }}</span>
+              <span class="total">({{ usuario.totalValoraciones }})</span>
+            } @else {
+              <span class="total">Sin valoraciones</span>
+            }
+          </div>
+        </mat-card-content>
 
-        <button type="button" (click)="verPerfil.emit(usuario)">Ver perfil</button>
-      </div>
+        <mat-card-actions class="tarjeta-acciones">
+          <button mat-flat-button type="button" (click)="verPerfil.emit(usuario)">Ver perfil</button>
+        </mat-card-actions>
+      </mat-card>
     }
   </div>
 }

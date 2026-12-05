@@ -7,9 +7,11 @@ import { Libro } from '../../../models/Libro';
 import { ValoracionUsuario } from '../../../models/ValoracionUsuario';
 import { Alerta } from '../../shared/alerta/alerta';
 import { DialogoConfirmacion } from '../../shared/dialogo-confirmacion/dialogo-confirmacion';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
-  imports: [RouterLink, Alerta, DialogoConfirmacion],
+  imports: [RouterLink, Alerta, DialogoConfirmacion, MatCardModule, MatButtonModule],
   selector: 'app-cr-perfil-usuario',
   styleUrl: './cr-perfil-usuario.css',
   templateUrl: './cr-perfil-usuario.html',
