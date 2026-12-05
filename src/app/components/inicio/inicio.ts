@@ -3,7 +3,7 @@ import { Libro } from '../../models/Libro';
 import { InicioService } from '../../services/InicioService';
 import { areasTematicasServices } from '../../services/areasTematicasServices';
 import { AreasT } from '../../models/AreasT';
-import { CrDetalleLibro } from '../cr-detalle-libro/cr-detalle-libro';
+import { CrDetalleLibro } from '../shared/cr-detalle-libro/cr-detalle-libro';
 
 @Component({
   imports: [CrDetalleLibro],

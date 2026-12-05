@@ -3,7 +3,10 @@ import { Libro } from '../../models/Libro';
 import { AreasT } from '../../models/AreasT';
 import { InicioService } from '../../services/InicioService';
 import { areasTematicasServices } from '../../services/areasTematicasServices';
-import { CrDetalleLibro } from '../cr-detalle-libro/cr-detalle-libro';
+import { CrDetalleLibro } from '../shared/cr-detalle-libro/cr-detalle-libro';
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { CrConfirmar } from '../shared/cr-confirmar/cr-confirmar';
 
 @Component({
   imports: [CrDetalleLibro],
@@ -14,6 +17,8 @@ import { CrDetalleLibro } from '../cr-detalle-libro/cr-detalle-libro';
 export class GestionLibros {
   private inicioService = inject(InicioService);
   private areasTematicas = inject(areasTematicasServices);
+  private dialog = inject(MatDialog);
+  private snackBar = inject(MatSnackBar);
   
 
   ListaLibros = signal<Libro[]>([]);
@@ -59,6 +64,19 @@ export class GestionLibros {
     const area = this.ListarAreas().find(a => Number(a.id) === Number(id));
     return area ? area.nombre : 'Sin área temática';
   }
+  
+  eliminarLibro(libro: Libro): void {
+  this.dialog
+    .open(CrConfirmar, { data: { titulo: libro.titulo } })
+    .afterClosed()
+    .subscribe((confirmado: boolean) => {
+      if (!confirmado) return;
+      this.inicioService.deleteLibro(libro.id).subscribe(() => {
+        this.ListaLibros.update((lista) => lista.filter((l) => l.id !== libro.id));
+        this.snackBar.open('Libro eliminado', 'OK', { duration: 3000 });
+      });
+    });
+}
 
   contarLibros(){
 

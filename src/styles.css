@@ -11,3 +11,6 @@ button{
   transition: background-color 0.2s;
   box-shadow: 0 4px 10px rgba(36, 77, 59, 0.35);
 }
+.sin-solicitar .botones-detalle button:first-child {
+  display: none;
+}
