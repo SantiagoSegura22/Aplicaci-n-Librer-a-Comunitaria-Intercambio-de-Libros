@@ -10,5 +10,5 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class CrConfirmar {
   // datos que le manda el padre al abrir la ventana
-  data = inject<{ titulo: string }>(MAT_DIALOG_DATA);
+  data = inject<{ encabezado?: string; titulo: string }>(MAT_DIALOG_DATA);
 }

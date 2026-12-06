@@ -1,6 +1,12 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatDialog } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
 import { ResenaService } from '../../services/ResenaService';
 import { Resena } from '../../models/Resena';
 import { Libro } from '../../models/Libro';
@@ -8,18 +14,27 @@ import { Usuario } from '../../models/Usuario';
 import { Categoria } from '../../models/Categoria';
 import { GrTarjetaResena } from './gr-tarjeta-resena/gr-tarjeta-resena';
 import { Alerta } from '../shared/alerta/alerta';
-import { DialogoConfirmacion } from '../shared/dialogo-confirmacion/dialogo-confirmacion';
+import { CrConfirmar } from '../shared/cr-confirmar-eliminacion/cr-confirmar';
 
 @Component({
-  imports: [RouterLink, GrTarjetaResena, Alerta, DialogoConfirmacion],
+  imports: [
+    RouterLink,
+    GrTarjetaResena,
+    Alerta,
+    MatButtonModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+  ],
   selector: 'app-gestion-resenas',
   styleUrl: './gestion-resenas.css',
   templateUrl: './gestion-resenas.html',
 })
-export class GestionResenas {
+export class GestionResenas implements OnInit {
   private resenaService = inject(ResenaService);
+  private dialog = inject(MatDialog);
 
-  // Senales de datos y filtros
   resenas = signal<Resena[]>([]);
   libros = signal<Libro[]>([]);
   usuarios = signal<Usuario[]>([]);
@@ -31,8 +46,8 @@ export class GestionResenas {
   cargando = signal(true);
   error = signal('');
   exito = signal('');
-  resenaAEliminar = signal<Resena | null>(null);
 
+  // Filtra resenas segun criterios activos
   resenasFiltradas = computed(() => {
     const texto = this.busqueda().trim().toLowerCase();
     const calificacion = this.filtroCalificacion();
@@ -49,6 +64,7 @@ export class GestionResenas {
     });
   });
 
+  // Calcula promedio de resenas visibles
   promedioGeneral = computed(() => {
     const lista = this.resenasFiltradas();
     if (lista.length === 0) return 0;
@@ -65,9 +81,9 @@ export class GestionResenas {
     }).subscribe({
       next: (datos) => {
         this.resenas.set(datos.resenas);
-        this.libros.set(datos.libros);
-        this.usuarios.set(datos.usuarios);
-        this.categorias.set(datos.categorias);
+        this.libros.set(datos.libros.map((l) => ({ ...l, id: Number(l.id) })));
+        this.usuarios.set(datos.usuarios.map((u) => ({ ...u, id: Number(u.id) })));
+        this.categorias.set(datos.categorias.map((c) => ({ ...c, id: Number(c.id) })));
         this.cargando.set(false);
       },
       error: () => {
@@ -77,27 +93,8 @@ export class GestionResenas {
     });
   }
 
-  // Actualiza texto de busqueda
   buscar(event: Event): void {
     this.busqueda.set((event.target as HTMLInputElement).value);
-  }
-
-  // Filtra por cantidad de estrellas
-  filtrarPorCalificacion(event: Event): void {
-    const valor = (event.target as HTMLSelectElement).value;
-    this.filtroCalificacion.set(valor ? Number(valor) : null);
-  }
-
-  // Filtra por categoria del libro
-  filtrarPorCategoria(event: Event): void {
-    const valor = (event.target as HTMLSelectElement).value;
-    this.filtroCategoria.set(valor ? Number(valor) : null);
-  }
-
-  // Filtra por libro especifico
-  filtrarPorLibro(event: Event): void {
-    const valor = (event.target as HTMLSelectElement).value;
-    this.filtroLibro.set(valor ? Number(valor) : null);
   }
 
   // Compara ids sin importar tipo
@@ -105,56 +102,54 @@ export class GestionResenas {
     return this.libros().find((l) => Number(l.id) === Number(id));
   }
 
-  // Obtiene titulo del libro
   tituloLibro(id: number): string {
     return this.libroPorId(id)?.titulo ?? 'Libro desconocido';
   }
 
-  // Obtiene portada del libro
   imagenLibro(id: number): string {
     return this.libroPorId(id)?.imagen ?? '';
   }
 
-  // Obtiene nombre de categoria
   nombreCategoriaLibro(libroId: number): string {
     const libro = this.libroPorId(libroId);
     if (!libro) return '';
     return this.categorias().find((c) => Number(c.id) === Number(libro.categoriaId))?.nombre ?? '';
   }
 
-  // Obtiene nombre del autor
   nombreUsuario(id: number): string {
     return this.usuarios().find((u) => Number(u.id) === Number(id))?.nombre ?? 'Usuario desconocido';
   }
 
+  // Valida autoria del usuario activo
   esMia(r: Resena): boolean {
     return Number(r.usuarioId) === Number(this.resenaService.usuarioActualId);
   }
 
-  // Convierte calificacion en estrellas
   estrellas(valor: number): string {
     const llenas = Math.round(valor);
     return '★'.repeat(llenas) + '☆'.repeat(5 - llenas);
   }
 
-  // Elimina resena 
-  confirmarEliminar(): void {
-    const resena = this.resenaAEliminar();
-    if (!resena || resena.id === undefined) return;
+  // Abre dialogo para confirmar borrado
+  eliminarResena(resena: Resena): void {
+    this.dialog
+      .open(CrConfirmar, { data: { encabezado: 'Eliminar reseña', titulo: resena.titulo } })
+      .afterClosed()
+      .subscribe((confirmado: boolean) => {
+        if (!confirmado || resena.id === undefined) return;
 
-    this.error.set('');
-    this.exito.set('');
+        this.error.set('');
+        this.exito.set('');
 
-    this.resenaService.eliminarResena(resena.id).subscribe({
-      next: () => {
-        this.resenas.update((lista) => lista.filter((r) => r.id !== resena.id));
-        this.resenaAEliminar.set(null);
-        this.exito.set('Reseña eliminada correctamente.');
-      },
-      error: () => {
-        this.resenaAEliminar.set(null);
-        this.error.set('No se pudo eliminar la reseña. Intenta de nuevo en unos momentos.');
-      },
-    });
+        this.resenaService.eliminarResena(resena.id).subscribe({
+          next: () => {
+            this.resenas.update((lista) => lista.filter((r) => r.id !== resena.id));
+            this.exito.set('Reseña eliminada correctamente.');
+          },
+          error: () => {
+            this.error.set('No se pudo eliminar la reseña. Intenta de nuevo en unos momentos.');
+          },
+        });
+      });
   }
 }

@@ -1,4 +1,3 @@
-/* Enlace para regresar atras */
 .volver {
   display: inline-block;
   margin-bottom: 16px;
@@ -7,7 +6,6 @@
   font-weight: 600;
 }
 
-/* Encabezado flexible de la lista */
 .resenas-lista-header {
   display: flex;
   justify-content: space-between;
@@ -22,116 +20,45 @@
   color: #2b302d;
 }
 
-/* Boton principal de accion */
-.boton-enlace {
-  padding: 8px 16px;
-  background-color: #244d3b;
-  color: #f8f3e6;
-  border-radius: 10px;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.boton-enlace:hover {
-  background-color: #1c3b2d;
-}
-
-.resenas-lista-filtros {
+.buscador {
+  width: 100%;
+  max-width: 420px;
   margin-bottom: 20px;
 }
 
-/* Campo de busqueda de resenas */
-.filtro-buscar {
-  width: 100%;
-  max-width: 420px;
-  padding: 9px 14px;
-  border: 1px solid #d0c9b8;
-  border-radius: 10px;
-  background-color: #faf7f0;
-  font-size: 0.95rem;
-  color: #2b302d;
-  outline: none;
-  box-sizing: border-box;
-}
-
-.filtro-buscar:focus {
-  border-color: #244d3b;
-}
-
-/* Contenedor responsivo de la tabla */
 .tabla-contenedor {
   overflow-x: auto;
-  border-radius: 14px;
-  box-shadow: 0 2px 8px rgba(60, 50, 30, 0.15);
+  border-radius: 12px;
 }
 
-/* Estilos generales de la tabla */
-.tabla {
+table {
   width: 100%;
-  border-collapse: collapse;
-  background-color: #faf7f0;
 }
 
-/* Encabezados de columnas */
-.tabla th {
-  padding: 12px 14px;
-  background-color: #244d3b;
-  color: #f8f3e6;
-  text-align: left;
-  font-size: 0.9rem;
-}
-
-/* Celdas de datos */
-.tabla td {
-  padding: 12px 14px;
-  border-bottom: 1px solid #e0d2b2;
-  color: #2b302d;
-  font-size: 0.92rem;
-  vertical-align: top;
-}
-
-/* Resalte de fila al pasar cursor */
-.tabla tbody tr:hover {
-  background-color: #f3ecd9;
-}
-
-/* Color dorado de estrellas */
 .estrellas {
   color: #d4a017;
   white-space: nowrap;
 }
 
-/* Contenedor de botones por fila */
-.acciones {
+.acciones-celda {
   display: flex;
   gap: 8px;
   white-space: nowrap;
 }
 
-/* Boton verde para editar */
-.accion-editar {
-  padding: 6px 12px;
-  background-color: #244d3b;
-  color: #f8f3e6;
-  border-radius: 8px;
-  text-decoration: none;
-  font-size: 0.85rem;
+.btn-eliminar {
+  --mdc-filled-button-container-color: #c0392b;
+  --mdc-filled-button-label-text-color: #ffffff;
+  --mat-button-filled-container-color: #c0392b;
+  --mat-button-filled-label-text-color: #ffffff;
 }
 
-/* Boton rojo para eliminar */
-.accion-eliminar {
-  padding: 6px 12px;
-  background-color: #a33a3a;
-  color: #f8f3e6;
-  border-radius: 8px;
-  font-size: 0.85rem;
+.sin-datos {
+  padding: 16px;
+  text-align: center;
+  color: #6e6359;
 }
 
-.accion-eliminar:hover {
-  background-color: #7a2626;
-}
-
-/* Texto de estado o vacio */
 .mensaje {
   color: #6e6359;
 }

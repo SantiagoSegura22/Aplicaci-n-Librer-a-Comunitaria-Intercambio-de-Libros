@@ -1,7 +1,13 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatSelectModule } from '@angular/material/select';
 import { ResenaService } from '../../../services/ResenaService';
 import { Libro } from '../../../models/Libro';
 import { Usuario } from '../../../models/Usuario';
@@ -11,12 +17,22 @@ import { Alerta } from '../../shared/alerta/alerta';
 type Campo = 'libroId' | 'calificacion' | 'titulo' | 'comentario' | 'usuarioId' | 'fecha';
 
 @Component({
-  imports: [ReactiveFormsModule, RouterLink, Alerta],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    Alerta,
+    MatButtonModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatRadioModule,
+    MatSelectModule,
+  ],
   selector: 'app-gr-formulario-resena',
   styleUrl: './gr-formulario-resena.css',
   templateUrl: './gr-formulario-resena.html',
 })
-export class GrFormularioResena {
+export class GrFormularioResena implements OnInit {
   private fb = inject(FormBuilder);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
@@ -33,7 +49,7 @@ export class GrFormularioResena {
   errorGeneral = signal('');
   exito = signal('');
 
-  // Fecha actual en formato ISO
+  // Fecha actual en formato local
   hoy = new Date().toLocaleDateString('en-CA');
 
   // Filtra libros por titulo o autor
@@ -87,7 +103,6 @@ export class GrFormularioResena {
             this.form.disable();
             return;
           }
-      
           this.form.patchValue({
             ...r,
             libroId: Number(r.libroId),
@@ -107,12 +122,10 @@ export class GrFormularioResena {
     }
   }
 
-  // Actualiza texto del buscador de libros
   filtrarLibros(event: Event): void {
     this.filtroLibro.set((event.target as HTMLInputElement).value);
   }
 
-  // Devuelve mensaje de error por campo
   mensajeCampo(campo: Campo): string {
     const c = this.form.controls[campo];
     if (!c.touched || !c.errors) return '';
@@ -123,7 +136,6 @@ export class GrFormularioResena {
     return 'El valor ingresado no es válido.';
   }
 
-  // Valida y envia datos al servicio
   guardar(): void {
     this.errorGeneral.set('');
     this.exito.set('');

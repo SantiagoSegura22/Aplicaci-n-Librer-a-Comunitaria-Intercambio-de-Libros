@@ -1,115 +1,87 @@
 <div class="form-page">
-  <!-- Enlace de retorno al listado -->
   <a routerLink="/gestion-resenas" class="volver">
     <i class="fa-solid fa-arrow-left"></i> Volver a reseñas
   </a>
 
-  <!-- Titulo dinamico del formulario -->
   <h1>{{ modoEdicion ? 'Editar reseña' : 'Nueva reseña' }}</h1>
 
-  <!-- Alertas de error y exito -->
   <app-alerta tipo="error" [mensaje]="errorGeneral()" />
   <app-alerta tipo="exito" [mensaje]="exito()" />
 
-  <!-- Formulario reactivo de resena -->
-  <form [formGroup]="form" (ngSubmit)="guardar()" class="form-resena" novalidate>
-    <!-- Campo de seleccion de libro -->
-    <div class="campo">
-      <label for="libro">Libro</label>
-      @if (!modoEdicion) {
-        <input
-          type="search"
-          class="buscador-libro"
-          placeholder="Buscar libro por título o autor..."
-          (input)="filtrarLibros($event)"
-        />
-      }
-      <select id="libro" formControlName="libroId">
-        <option [ngValue]="null" disabled>Selecciona un libro</option>
-        @for (l of librosFiltrados(); track l.id) {
-          <option [ngValue]="l.id">{{ l.titulo }} - {{ l.autor }}</option>
+  <mat-card appearance="outlined" class="form-card">
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+        @if (!modoEdicion) {
+          <mat-form-field appearance="outline" class="campo-completo" subscriptSizing="dynamic">
+            <mat-label>Buscar libro por título o autor</mat-label>
+            <input matInput type="search" (input)="filtrarLibros($event)" />
+          </mat-form-field>
         }
-      </select>
-      @if (mensajeCampo('libroId'); as msg) {
-        <small class="campo-error">{{ msg }}</small>
-      }
-    </div>
 
-    <!-- Selector de calificacion por estrellas -->
-    <div class="campo">
-      <span class="etiqueta">Calificación</span>
-      <div class="calificacion-opciones">
-        @for (n of calificaciones; track n) {
-          <label class="opcion-estrella" [class.activa]="form.controls.calificacion.value === n">
-            <input type="radio" formControlName="calificacion" [value]="n" />
-            {{ n }} ★
-          </label>
-        }
-      </div>
-      @if (mensajeCampo('calificacion'); as msg) {
-        <small class="campo-error">{{ msg }}</small>
-      }
-    </div>
+        <mat-form-field appearance="outline" class="campo-completo">
+          <mat-label>Libro</mat-label>
+          <mat-select formControlName="libroId">
+            @for (l of librosFiltrados(); track l.id) {
+              <mat-option [value]="l.id">{{ l.titulo }} - {{ l.autor }}</mat-option>
+            }
+          </mat-select>
+          <mat-error>{{ mensajeCampo('libroId') }}</mat-error>
+        </mat-form-field>
 
-    <!-- Campo de titulo con contador -->
-    <div class="campo">
-      <label for="titulo">Título de la reseña</label>
-      <input
-        id="titulo"
-        type="text"
-        formControlName="titulo"
-        placeholder="Resume tu opinión en una frase..."
-      />
-      <small class="contador">{{ form.controls.titulo.value?.length ?? 0 }}/80</small>
-      @if (mensajeCampo('titulo'); as msg) {
-        <small class="campo-error">{{ msg }}</small>
-      }
-    </div>
+        <div class="campo">
+          <span class="etiqueta">Calificación</span>
+          <mat-radio-group formControlName="calificacion" class="calificacion-grupo" aria-label="Calificación">
+            @for (n of calificaciones; track n) {
+              <mat-radio-button [value]="n">{{ n }} ★</mat-radio-button>
+            }
+          </mat-radio-group>
+          @if (mensajeCampo('calificacion'); as msg) {
+            <small class="campo-error">{{ msg }}</small>
+          }
+        </div>
 
-    <!-- Area de texto para comentario -->
-    <div class="campo">
-      <label for="comentario">Comentario</label>
-      <textarea
-        id="comentario"
-        rows="4"
-        formControlName="comentario"
-        placeholder="Cuenta qué te pareció el libro..."
-      ></textarea>
-      <small class="contador">{{ form.controls.comentario.value?.length ?? 0 }}/300</small>
-      @if (mensajeCampo('comentario'); as msg) {
-        <small class="campo-error">{{ msg }}</small>
-      }
-    </div>
+        <mat-form-field appearance="outline" class="campo-completo">
+          <mat-label>Título de la reseña</mat-label>
+          <input matInput type="text" formControlName="titulo" placeholder="Resume tu opinión en una frase..." />
+          <mat-hint align="end">{{ form.controls.titulo.value?.length ?? 0 }}/80</mat-hint>
+          <mat-error>{{ mensajeCampo('titulo') }}</mat-error>
+        </mat-form-field>
 
-    <!-- Selector desplegable de usuario -->
-    <div class="campo">
-      <label for="usuario">Usuario</label>
-      <select id="usuario" formControlName="usuarioId">
-        <option [ngValue]="null" disabled>Selecciona un usuario</option>
-        @for (u of usuarios(); track u.id) {
-          <option [ngValue]="u.id">{{ u.nombre }}</option>
-        }
-      </select>
-      @if (mensajeCampo('usuarioId'); as msg) {
-        <small class="campo-error">{{ msg }}</small>
-      }
-    </div>
+        <mat-form-field appearance="outline" class="campo-completo">
+          <mat-label>Comentario</mat-label>
+          <textarea
+            matInput
+            rows="4"
+            formControlName="comentario"
+            placeholder="Cuenta qué te pareció el libro..."
+          ></textarea>
+          <mat-hint align="end">{{ form.controls.comentario.value?.length ?? 0 }}/300</mat-hint>
+          <mat-error>{{ mensajeCampo('comentario') }}</mat-error>
+        </mat-form-field>
 
-    <!-- Campo de fecha limite hoy -->
-    <div class="campo">
-      <label for="fecha">Fecha de la reseña</label>
-      <input id="fecha" type="date" formControlName="fecha" [max]="hoy" />
-      @if (mensajeCampo('fecha'); as msg) {
-        <small class="campo-error">{{ msg }}</small>
-      }
-    </div>
+        <mat-form-field appearance="outline" class="campo-completo">
+          <mat-label>Usuario</mat-label>
+          <mat-select formControlName="usuarioId">
+            @for (u of usuarios(); track u.id) {
+              <mat-option [value]="u.id">{{ u.nombre }}</mat-option>
+            }
+          </mat-select>
+          <mat-error>{{ mensajeCampo('usuarioId') }}</mat-error>
+        </mat-form-field>
 
-    <!-- Botones de guardar y cancelar -->
-    <div class="acciones">
-      <button type="submit" [disabled]="guardando()">
-        {{ modoEdicion ? 'Guardar cambios' : 'Guardar reseña' }}
-      </button>
-      <a routerLink="/gestion-resenas" class="cancelar">Cancelar</a>
-    </div>
-  </form>
+        <mat-form-field appearance="outline" class="campo-completo">
+          <mat-label>Fecha de la reseña</mat-label>
+          <input matInput type="date" formControlName="fecha" [max]="hoy" />
+          <mat-error>{{ mensajeCampo('fecha') }}</mat-error>
+        </mat-form-field>
+
+        <div class="acciones">
+          <button mat-flat-button type="submit" [disabled]="guardando()">
+            {{ modoEdicion ? 'Guardar cambios' : 'Guardar reseña' }}
+          </button>
+          <a mat-button routerLink="/gestion-resenas">Cancelar</a>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
 </div>
