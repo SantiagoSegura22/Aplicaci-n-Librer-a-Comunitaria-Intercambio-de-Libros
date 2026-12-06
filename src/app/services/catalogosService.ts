@@ -1,3 +1,4 @@
+import { API_URL } from './api.config';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -7,7 +8,7 @@ import { Catalogo } from '../models/Catalogo';
   providedIn: 'root',
 })
 export class CatalogosServices {
-  private baseUrl = 'http://localhost:3000';
+  private baseUrl = API_URL;
 
   constructor(private http: HttpClient) {}
 

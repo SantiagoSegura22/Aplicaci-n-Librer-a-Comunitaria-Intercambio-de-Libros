@@ -1,3 +1,4 @@
+import { API_URL } from './api.config';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -11,10 +12,10 @@ import { Categoria } from '../models/Categoria';
 })
 export class ResenaService {
   private http = inject(HttpClient);
-  private urlResenas = 'http://localhost:3000/resenas';
-  private urlLibros = 'http://localhost:3000/libros';
-  private urlUsuarios = 'http://localhost:3000/usuarios';
-  private urlCategorias = 'http://localhost:3000/categorias';
+  private urlResenas = `${API_URL}/resenas`;
+  private urlLibros = `${API_URL}/libros`;
+  private urlUsuarios = `${API_URL}/usuarios`;
+  private urlCategorias = `${API_URL}/categorias`;
 
   // Usuario activo simulado Jordy Chango
   readonly usuarioActualId = 2;

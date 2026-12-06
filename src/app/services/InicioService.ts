@@ -1,3 +1,4 @@
+import { API_URL } from './api.config';
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
@@ -9,7 +10,7 @@ import { Libro } from "../models/Libro";
 })
 
 export class InicioService {
-    private LibreriaInicioUrl = 'http://localhost:3000/libros'
+    private LibreriaInicioUrl = `${API_URL}/libros`
 
     constructor(private http: HttpClient) { }
 

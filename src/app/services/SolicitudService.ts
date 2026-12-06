@@ -1,3 +1,4 @@
+import { API_URL } from './api.config';
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
@@ -8,9 +9,9 @@ import { Solicitud } from "../models/Solicitud";
 @Injectable({providedIn: 'root'})
 export class SolicitudService {
     private http = inject(HttpClient);
-    private readonly urlSolicitudes = 'http://localhost:3000/solicitudes';
-    private readonly urlLibros = 'http://localhost:3000/libros';
-    private readonly urlUsuarios = 'http://localhost:3000/usuarios';
+    private readonly urlSolicitudes = `${API_URL}/solicitudes`;
+    private readonly urlLibros = `${API_URL}/libros`;
+    private readonly urlUsuarios = `${API_URL}/usuarios`;
 
     getSolicitudes(): Observable<Solicitud[]>{
         return this.http.get<Solicitud[]>(this.urlSolicitudes);
