@@ -1,282 +1,397 @@
-<div class="solicitudes-page">
-  <div class="solicitudes-header">
+<main class="solicitudes-page">
+  <header class="solicitudes-header">
     <div>
       
-      <h1>Gestión de solicitudes</h1>
-      <p class="subtitulo">Administra tus compras, donaciones e intercambios.</p>
+      <h1> Gestión de Solicitudes</h1>
+      
     </div>
-    <button type="button" class="btn-principal" (click)="nuevaSolicitud()">
-      <i class="fa-solid fa-plus"></i> Nueva solicitud
+    <button mat-flat-button type="button" class="btn-principal" (click)="nuevaSolicitud()">
+      <i class="fa-solid fa-plus"></i>
+      Nueva solicitud
     </button>
-  </div>
+  </header>
+
+  <mat-card appearance="outlined" class="selector-card">
+    <mat-card-content>
+      <div class="selector-texto">
+        <strong>Consultar como</strong>
+        <span>Selecciona un usuario para revisar las solicitudes que recibe y las que envía.</span>
+      </div>
+      <mat-form-field appearance="outline" class="selector-usuario">
+        <mat-label>Usuario</mat-label>
+        <mat-select [value]="usuarioActualId() ?? ''" (selectionChange)="cambiarUsuarioActual($event.value)">
+          <mat-option value="">Selecciona un usuario...</mat-option>
+          @for (usuario of usuarios(); track usuario.id) {
+            <mat-option [value]="usuario.id">{{ usuario.nombre }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </mat-card-content>
+  </mat-card>
 
   @if (alerta(); as aviso) {
-    <app-alerta [tipo]="aviso.tipo" [mensaje]="aviso.mensaje" 
-    [cerrable]="true" (cerrar)="cerrarAlerta()"></app-alerta>
+    <app-alerta 
+    [tipo]="aviso.tipo" 
+    [mensaje]="aviso.mensaje" 
+    [cerrable]="true" 
+    (cerrar)="cerrarAlerta()">
+    </app-alerta>
   }
 
-  <div class="resumen-grid">
-    <div class="resumen-card">
-      <span class="resumen-icono">
-        <i class="fa-regular fa-paper-plane"></i>
-      </span>
-      <div>
-        <small>Solicitudes relacionadas contigo</small>
-        <strong>{{ solicitudesRelacionadas().length }}</strong>
-      </div>
-    </div>
-    <div class="resumen-card">
-      <span class="resumen-icono pendiente">
-        <i class="fa-regular fa-clock"></i>
-      </span>
-      <div>
-        <small>Pendientes</small>
-        <strong>{{ pendientes() }}</strong>
-      </div>
-    </div>
-    <div class="resumen-card">
-      <span class="resumen-icono aceptada">
-        <i class="fa-regular fa-circle-check"></i>
-      </span>
-      <div>
-        <small>Aceptadas</small>
-        <strong>{{ aceptadas() }}</strong>
-      </div>
-    </div>
-  </div>
+  <section class="resumen-grid" aria-label="Resumen de solicitudes">
+    <mat-card appearance="outlined" class="resumen-card">
+      <mat-card-content>
+        <span class="resumen-icono"><i class="fa-regular fa-paper-plane"></i></span>
+        <div>
+          <small>Solicitudes relacionadas</small>
+          <strong>{{ solicitudesRelacionadas().length }}</strong>
+        </div>
+      </mat-card-content>
+    </mat-card>
 
-  <div class="bandejas">
-    <button [class.activa]="bandeja() === 'recibidas'" (click)="cambiarBandeja('recibidas')">
-      <i class="fa-solid fa-inbox"></i> Solicitudes recibidas
-    </button>
-    <button [class.activa]="bandeja() === 'enviadas'" (click)="cambiarBandeja('enviadas')">
-      <i class="fa-regular fa-paper-plane"></i> Mis solicitudes
-    </button>
-  </div>
+    <mat-card appearance="outlined" class="resumen-card">
+      <mat-card-content>
+        <span class="resumen-icono pendiente"><i class="fa-regular fa-clock"></i></span>
+        <div>
+          <small>Pendientes</small>
+          <strong>{{ pendientes() }}</strong>
+        </div>
+      </mat-card-content>
+    </mat-card>
 
-  <div class="filtros-solicitudes">
-    <div class="buscador">
-      <i class="fa-solid fa-magnifying-glass"></i>
-      <input type="search" placeholder="Buscar por libro o usuario..." [value]="busqueda()" (input)="busqueda.set($any($event.target).value)">
-    </div>
-    <select aria-label="Filtrar por tipo" [value]="filtroTipo()" (change)="filtroTipo.set($any($event.target).value)">
-      <option value="Todos">Todos los tipos</option>
-      @for (tipo of tiposSolicitud; track tipo) { 
-        <option [value]="tipo">{{ tipo }}</option> }
-    </select>
-    <select aria-label="Filtrar por estado" [value]="filtroEstado()" (change)="filtroEstado.set($any($event.target).value)">
-      <option value="Todos">Todos los estados</option>
-      @for (estado of estadosSolicitud; track estado) { 
-        <option [value]="estado">{{ estado }}</option> }
-    </select>
-  </div>
+    <mat-card appearance="outlined" class="resumen-card">
+      <mat-card-content>
+        <span class="resumen-icono aceptada"><i class="fa-regular fa-circle-check"></i></span>
+        <div>
+          <small>Aceptadas</small>
+          <strong>{{ aceptadas() }}</strong>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </section>
+
+  <nav class="pestanas" aria-label="Bandejas de solicitudes">
+    <button
+      mat-button
+      type="button"
+      [class.activa]="bandeja() === 'recibidas'"
+      (click)="cambiarBandeja('recibidas')">
+      <i class="fa-solid fa-inbox"></i>
+      Solicitudes
+    </button>
+    <button
+      mat-button
+      type="button"
+      [class.activa]="bandeja() === 'enviadas'"
+      (click)="cambiarBandeja('enviadas')">
+      <i class="fa-regular fa-paper-plane"></i>
+      Mis solicitudes
+    </button>
+  </nav>
+
+  <section class="filtros-solicitudes" aria-label="Filtros">
+    <mat-form-field appearance="outline" class="buscador">
+      <mat-label>Buscar por libro o usuario</mat-label>
+      <input
+        matInput
+        type="search"
+        [value]="busqueda()"
+        (input)="busqueda.set($any($event.target).value)">
+      <i matSuffix class="fa-solid fa-magnifying-glass"></i>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Tipo</mat-label>
+      <mat-select [value]="filtroTipo()" (selectionChange)="filtroTipo.set($event.value)">
+        <mat-option value="Todos">Todos los tipos</mat-option>
+        @for (tipo of tiposSolicitud; track tipo) {
+          <mat-option [value]="tipo">{{ tipo }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Estado</mat-label>
+      <mat-select [value]="filtroEstado()" (selectionChange)="filtroEstado.set($event.value)">
+        <mat-option value="Todos">Todos los estados</mat-option>
+        @for (estado of estadosSolicitud; track estado) {
+          <mat-option [value]="estado">{{ estado }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </section>
 
   <div class="lista-encabezado">
-    <h2>{{ bandeja() === 'recibidas' ? 'Solicitudes que recibiste' : 'Solicitudes que enviaste' }}</h2>
-    <span>{{ solicitudesFiltradas().length }} resultados</span>
+    <div>
+      <h2>{{ bandeja() === 'recibidas' ? 'Solicitudes recibidas' : 'Mis solicitudes' }}</h2>
+      <p>{{ bandeja() === 'recibidas' ? 'Solicitudes enviadas a los libros de este usuario.' : 'Solicitudes que has enviado a otros usuarios.' }}</p>
+    </div>
+    <span>{{ solicitudesFiltradas().length }} resultado(s)</span>
   </div>
 
-  @if (cargando()) {
-    <div class="sin-resultado">
-      <i class="fa-solid fa-spinner fa-spin"></i>
-        <p>Cargnado solicitudes... </p>
-    </div>
+  @if (usuarioActualId() === null && !cargando()) {
+    <mat-card appearance="outlined" class="estado-vacio">
+      <mat-card-content>
+        <i class="fa-solid fa-user-check"></i>
+        <h3>Selecciona un usuario</h3>
+        <p>Elige un usuario registrado para consultar sus solicitudes.</p>
+      </mat-card-content>
+    </mat-card>
+  } @else if (cargando()) {
+    <mat-card appearance="outlined" class="estado-vacio">
+      <mat-card-content>
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        <p>Cargando solicitudes...</p>
+      </mat-card-content>
+    </mat-card>
+  } @else if (solicitudesFiltradas().length === 0) {
+    <mat-card appearance="outlined" class="estado-vacio">
+      <mat-card-content>
+        <i class="fa-regular fa-folder-open"></i>
+        <h3>No hay solicitudes para mostrar</h3>
+        <p>Prueba cambiando los filtros o registra una nueva solicitud.</p>
+        @if (bandeja() === 'enviadas') {
+          <button mat-flat-button type="button" class="btn-principal" (click)="nuevaSolicitud()">
+            <i class="fa-solid fa-plus"></i>
+            Crear solicitud
+          </button>
+        }
+      </mat-card-content>
+    </mat-card>
   } @else {
-    <div class="tabla-solicitudes-contenedor">
-      <table class="tabla-solicitudes">
-        <thead>
-          <tr>
-            <th>Libro</th>
-            <th>{{ bandeja() === 'recibidas' ? 'Solicitante' : 'Propietario' }}</th>
-            <th>Tipo</th>
-            <th>Fecha</th>
-            <th>Estado</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (solicitud of solicitudesFiltradas(); track solicitud.id) {
-            <tr>
-              <td>
-                <div class="celda-libro">
-                  <img [src]="solicitud.libro.imagen" [alt]="'Portada de ' + solicitud.libro.titulo">
-                  <div>
-                    <strong>{{ solicitud.libro.titulo }}</strong>
-                    <small>{{ solicitud.libro.autor }}</small>
-                  </div>
-                </div>
-              </td>
-              <td>{{ bandeja() === 'recibidas' ? solicitud.solicitante.nombre : solicitud.propietario.nombre }}</td>
-              <td>
-                <span class="tipo-tabla">{{ solicitud.tipoSolicitud }}</span>
-              </td>
-              <td>{{ solicitud.fechaSolicitud }}</td>
-              <td>
-                <span class="estado-tabla" [class]="'estado-tabla ' + solicitud.estado.toLowerCase()">{{ solicitud.estado }}</span>
-              </td>
-              <td>
-                <div class="acciones-tabla">
-                  <button type="button" class="accion-icono" title="Ver detalle" aria-label="Ver detalle" (click)="verDetalle(solicitud)">
-                    <i class="fa-regular fa-eye"></i>
-                  </button>
-                  @if (bandeja() === 'recibidas' && solicitud.estado === 'Pendiente') {
-                    <button type="button" class="accion-icono aceptar" title="Aceptar" aria-label="Aceptar" (click)="cambiarEstado(solicitud.id, 'Aceptada')">
-                      <i class="fa-solid fa-check"></i>
-                    </button>
-                    <button type="button" class="accion-icono rechazar" title="Rechazar" aria-label="Rechazar" (click)="cambiarEstado(solicitud.id, 'Rechazada')">
-                      <i class="fa-solid fa-xmark"></i>
-                    </button>
-                  }
-                  @if (bandeja() === 'recibidas' && solicitud.estado === 'Aceptada') {
-                    <button type="button" class="accion-icono aceptar" title="Marcar entregada" aria-label="Marcar entregada" (click)="cambiarEstado(solicitud.id, 'Entregada')">
-                      <i class="fa-solid fa-box"></i>
-                    </button>
-                  }
-                  @if (bandeja() === 'enviadas' && solicitud.estado === 'Pendiente') {
-                    <button type="button" class="accion-icono rechazar" title="Cancelar" aria-label="Cancelar" (click)="solicitarCancelacion()">
-                      <i class="fa-solid fa-ban"></i>
-                    </button>
-                    <button type="button" class="accion-icono" title="Editar" aria-label="Editar" (click)="editarSolicitud(solicitud)">
-                      <i class="fa-regular fa-pen-to-square"></i>
-                    </button>
-                  }
-                  @if (bandeja() === 'enviadas') {
-                    <button type="button" class="accion-icono rechazar" title="Eliminar" aria-label="Eliminar" (click)="solicitarEliminacion()">
-                      <i class="fa-regular fa-trash-can"></i>
-                    </button>
-                  }
-                </div>
-              </td>
-            </tr>
-          } @empty {
-            <tr>
-              <td colspan="6" class="tabla-vacia"> No hay solicitudes para mostrar. Prueba cambiando los filtros o registra una nueva solicitud.</td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
-  }
+    <section class="solicitudes-lista" aria-label="Listado de solicitudes">
+      @for (solicitud of solicitudesFiltradas(); track solicitud.id) {
+        <mat-card appearance="outlined" class="solicitud-card">
+          <mat-card-content>
+            <img
+              class="portada"
+              [src]="solicitud.libro.imagen"
+              [alt]="'Portada de ' + solicitud.libro.titulo">
 
-  
-</div>
+            <div class="solicitud-info">
+              <div class="solicitud-top">
+                <span class="tipo" [class]="'tipo ' + solicitud.tipoSolicitud.toLowerCase()">
+                  {{ solicitud.tipoSolicitud }}
+                </span>
+                <span class="estado" [class]="'estado ' + solicitud.estado.toLowerCase()">
+                  {{ solicitud.estado }}
+                </span>
+              </div>
+
+              <h3>{{ solicitud.libro.titulo }}</h3>
+              <p class="autor">{{ solicitud.libro.autor }}</p>
+
+              <p class="persona">
+                <i class="fa-regular fa-user"></i>
+                {{ bandeja() === 'recibidas' ? 'Solicitante: ' + solicitud.solicitante.nombre : 'Propietario: ' + solicitud.propietario.nombre }}
+              </p>
+
+              <p class="mensaje">{{ solicitud.mensaje }}</p>
+
+              <div class="solicitud-footer">
+                <span>Fecha: {{ solicitud.fechaSolicitud }}</span>
+                <strong>
+                  {{ solicitud.tipoSolicitud === 'Compra'
+                    ? ('$' + solicitud.libro.precio.toFixed(2))
+                    : solicitud.tipoSolicitud === 'Donación' ? 'Gratuito' : 'A convenir' }}
+                </strong>
+              </div>
+            </div>
+
+            <div class="acciones-card">
+              <button mat-stroked-button type="button" (click)="verDetalle(solicitud)">
+                <i class="fa-regular fa-eye"></i>
+                Ver detalle
+              </button>
+
+              @if (bandeja() === 'recibidas' && solicitud.estado === 'Pendiente') {
+                <button mat-flat-button type="button" class="btn-aceptar" (click)="cambiarEstado(solicitud, 'Aceptada')">
+                  <i class="fa-solid fa-check"></i>
+                  Aceptar
+                </button>
+                <button mat-button type="button" class="btn-rechazar" (click)="cambiarEstado(solicitud, 'Rechazada')">
+                  <i class="fa-solid fa-xmark"></i>
+                  Rechazar
+                </button>
+              }
+
+              @if (bandeja() === 'recibidas' && solicitud.estado === 'Aceptada') {
+                <button mat-flat-button type="button" class="btn-aceptar" (click)="cambiarEstado(solicitud, 'Entregada')">
+                  <i class="fa-solid fa-box"></i>
+                  Marcar entregada
+                </button>
+              }
+
+              @if (bandeja() === 'enviadas' && solicitud.estado === 'Pendiente') {
+                <button mat-stroked-button type="button" (click)="editarSolicitud(solicitud)">
+                  <i class="fa-regular fa-pen-to-square"></i>
+                  Editar
+                </button>
+                <button mat-button type="button" class="btn-rechazar" (click)="solicitarCancelacion(solicitud)">
+                  <i class="fa-solid fa-ban"></i>
+                  Cancelar
+                </button>
+              }
+
+              @if (bandeja() === 'enviadas') {
+                <button mat-button type="button" class="btn-rechazar" (click)="solicitarEliminacion(solicitud)">
+                  <i class="fa-regular fa-trash-can"></i>
+                  Eliminar
+                </button>
+              }
+            </div>
+          </mat-card-content>
+        </mat-card>
+      }
+    </section>
+  }
+</main>
 
 @if (mostrarFormulario()) {
   <div class="modal-fondo" (click)="cerrarFormulario()">
-    <section class="modal-contenido" role="dialog" aria-modal="true" aria-labelledby="titulo-formulario" (click)="$event.stopPropagation()">
-      <div class="modal-header">
-        <div>
-          <p class="eyebrow">{{ solicitudEditando() ? 'ACTUALIZAR GESTIÓN' : 'NUEVA GESTIÓN' }}</p>
-          <h2 id="titulo-formulario">{{ solicitudEditando() ? 'Editar solicitud' : 'Crear solicitud' }}</h2>
-        </div>
-        <button type="button" class="cerrar" aria-label="Cerrar" (click)="cerrarFormulario()">
+    <mat-card appearance="outlined" class="modal-contenido" role="dialog" aria-modal="true" aria-labelledby="titulo-formulario" (click)="$event.stopPropagation()">
+      <mat-card-header class="modal-header">
+        <mat-card-title id="titulo-formulario">
+          {{ solicitudEditando() ? 'Editar solicitud' : 'Nueva solicitud' }}
+        </mat-card-title>
+        <button mat-icon-button type="button" aria-label="Cerrar" (click)="cerrarFormulario()">
           <i class="fa-solid fa-xmark"></i>
         </button>
-      </div>
-      <p class="modal-ayuda">Completa los datos para enviar tu interés al propietario del libro.</p>
-      <form class="form-solicitud" #formSolicitud="ngForm" (ngSubmit)="guardarSolicitud()">
-        <label>Libro que te interesa
-          <select name="libroId" required [(ngModel)]="formulario.libroId">
-            <option [ngValue]="null">Selecciona un libro disponible...</option>
-            @for (libro of librosDisponibles(); track libro.id) {
-              <option [ngValue]="libro.id">{{ libro.titulo }} — {{ libro.tipoPublicacion }}{{ libro.tipoPublicacion === 'Venta' ? ' · $' + libro.precio : '' }}</option>
-            }
-            @if (solicitudEditando(); as editando) {
-              @if (!librosDisponibles().some(l => l.id === editando!.libroId)) { 
-                <option [ngValue]="editando!.libroId">{{ editando!.libro.titulo }} (solicitud actual)</option> 
+      </mat-card-header>
+
+      <mat-card-content>
+        <p class="modal-ayuda">Completa los datos para enviar tu solicitud al propietario del libro.</p>
+
+        <form class="form-solicitud" #formSolicitud="ngForm" (ngSubmit)="guardarSolicitud()">
+          <mat-form-field appearance="outline" class="campo-completo">
+            <mat-label>Libro que te interesa</mat-label>
+            <mat-select name="libroId" required [(ngModel)]="formulario.libroId">
+              <mat-option [value]="null">Selecciona un libro disponible...</mat-option>
+              @for (libro of librosDisponibles(); track libro.id) {
+                <mat-option [value]="libro.id">
+                  {{ libro.titulo }} — {{ libro.tipoPublicacion }}
+                  {{ libro.tipoPublicacion === 'Venta' ? ' · $' + libro.precio : '' }}
+                </mat-option>
               }
-            }
-          </select>
-        </label>
-        <label>Tipo de solicitud
-          <select name="tipoSolicitud" required [(ngModel)]="formulario.tipoSolicitud">
-            <option value="">Selecciona el tipo...</option>
-            <option value="Compra">Compra</option>
-            <option value="Donación">Donación</option>
-            <option value="Intercambio">Intercambio</option>
-          </select>
-        </label>
-        <label>Usuario solicitante
-          <input name="solicitante" [value]="nombreUsuarioActual()" readonly>
-        </label>
-        <label>Usuario propietario
-          <input name="propietario" [value]="nombrePropietarioSeleccionado()" placeholder="Se completará según el libro" readonly>
-        </label>
-        <label class="campo-completo">Mensaje para el propietario
-          <textarea name="mensaje" rows="4" minlength="10" maxlength="500" placeholder="Cuéntale por qué te interesa el libro..." required [(ngModel)]="formulario.mensaje"></textarea>
-          <small>Escribe al menos 10 caracteres (máximo 500).</small>
-        </label>
-        @if (libroSeleccionado(); as libro) {
-          <div class="nota-form campo-completo">
-            <i class="fa-solid fa-circle-info"></i>
-            @if (libro.tipoPublicacion === 'Venta') { 
-              Precio publicado: <strong>${{ libro.precio.toFixed(2) }}</strong>. 
-            }
-            @else { Esta publicación es una donación gratuita. }
-            El precio no se ingresa nuevamente en la solicitud.
+              @if (solicitudEditando(); as editando) {
+                @if (!librosDisponibles().some(libro => libro.id === editando!.libroId)) {
+                  <mat-option [value]="editando.libroId">{{ editando.libro.titulo }} (solicitud actual)</mat-option>
+                }
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Tipo de solicitud</mat-label>
+            <mat-select name="tipoSolicitud" required [(ngModel)]="formulario.tipoSolicitud">
+              <mat-option value="">Selecciona el tipo...</mat-option>
+              @for (tipo of tiposSolicitud; track tipo) {
+                <mat-option [value]="tipo">{{ tipo }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Usuario solicitante</mat-label>
+            <input matInput [value]="nombreUsuarioActual()" readonly>
+            <mat-hint>Usuario seleccionado en «Consultar como».</mat-hint>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="campo-completo">
+            <mat-label>Usuario propietario</mat-label>
+            <input matInput [value]="nombrePropietarioSeleccionado" placeholder="Se completa al elegir un libro" readonly>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="campo-completo">
+            <mat-label>Mensaje para el propietario</mat-label>
+            <textarea
+              matInput
+              name="mensaje"
+              rows="4"
+              minlength="10"
+              maxlength="500"
+              placeholder="Cuéntale por qué te interesa el libro..."
+              required
+              [(ngModel)]="formulario.mensaje">
+            </textarea>
+            <mat-hint>Escribe al menos 10 caracteres (máximo 500).</mat-hint>
+          </mat-form-field>
+
+          @if (libroSeleccionado; as libro) {
+            <div class="nota-form campo-completo">
+              <i class="fa-solid fa-circle-info"></i>
+              @if (libro.tipoPublicacion === 'Venta') {
+                Precio publicado: <strong>${{ libro.precio.toFixed(2) }}</strong>.
+              } @else {
+                Esta publicación es una donación gratuita.
+              }
+              El propietario se obtiene automáticamente de la publicación.
+            </div>
+          }
+
+          <div class="modal-acciones campo-completo">
+            <button mat-button type="button" (click)="cerrarFormulario()">Cancelar</button>
+            <button mat-flat-button type="submit" class="btn-principal" [disabled]="formSolicitud.invalid || cargando()">
+              {{ solicitudEditando() ? 'Guardar cambios' : 'Enviar solicitud' }}
+            </button>
           </div>
-        }
-        <div class="modal-acciones campo-completo">
-          <button type="button" class="btn-secundario" (click)="cerrarFormulario()">Cancelar</button>
-          <button type="submit" class="btn-principal" [disabled]="formSolicitud.invalid">{{ solicitudEditando() ? 'Guardar cambios' : 'Enviar solicitud' }}</button>
-        </div>
-      </form>
-    </section>
+        </form>
+      </mat-card-content>
+    </mat-card>
   </div>
 }
 
 @if (solicitudSeleccionada(); as solicitud) {
   <div class="modal-fondo" (click)="cerrarDetalle()">
-    <section class="modal-contenido detalle-modal" role="dialog" aria-modal="true" aria-labelledby="titulo-detalle" (click)="$event.stopPropagation()">
-      <div class="modal-header">
+    <mat-card appearance="outlined" class="modal-contenido detalle-modal" role="dialog" aria-modal="true" aria-labelledby="titulo-detalle" (click)="$event.stopPropagation()">
+      <mat-card-header class="modal-header">
         <div>
           <p class="eyebrow">SOLICITUD #{{ solicitud.id }}</p>
-          <h2 id="titulo-detalle">Detalle de solicitud</h2>
+          <mat-card-title id="titulo-detalle">Detalle de solicitud</mat-card-title>
         </div>
-        <button type="button" class="cerrar" aria-label="Cerrar" (click)="cerrarDetalle()">
+        <button mat-icon-button type="button" aria-label="Cerrar" (click)="cerrarDetalle()">
           <i class="fa-solid fa-xmark"></i>
         </button>
-      </div>
-      <div class="detalle-libro">
-        <img [src]="solicitud.libro.imagen" [alt]="solicitud.libro.titulo">
-        <div>
-          <span class="tipo-tabla">{{ solicitud.tipoSolicitud}}</span>
-          <h3>{{ solicitud.libro.titulo }}</h3>
-          <p>{{ solicitud.libro.autor }}</p>
-          <strong>{{ solicitud.tipoSolicitud === 'Compra' ? ('$' + solicitud.libro.precio.toFixed(2)) : solicitud.tipoSolicitud === 'Donación' ? 'Gratuito' : 'A convenir' }}</strong>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="detalle-libro">
+          <img [src]="solicitud.libro.imagen" [alt]="solicitud.libro.titulo">
+          <div>
+            <span class="tipo">{{ solicitud.tipoSolicitud }}</span>
+            <h3>{{ solicitud.libro.titulo }}</h3>
+            <p>{{ solicitud.libro.autor }}</p>
+            <strong>
+              {{ solicitud.tipoSolicitud === 'Compra'
+                ? ('$' + solicitud.libro.precio.toFixed(2))
+                : solicitud.tipoSolicitud === 'Donación' ? 'Gratuito' : 'A convenir' }}
+            </strong>
+          </div>
         </div>
-      </div>
-      <div class="detalle-datos">
-        <p>
-          <span>Solicitante</span>
-          <strong>{{ solicitud.solicitante.nombre }}</strong>
-        </p>
-        <p>
-          <span>Propietario</span>
-          <strong>{{ solicitud.propietario.nombre }}</strong>
-        </p>
-        <p>
-          <span>Fecha</span>
-          <strong>{{ solicitud.fechaSolicitud }}</strong>
-        </p>
-        <p>
-          <span>Estado</span>
-          <strong>{{ solicitud.estado }}</strong>
-        </p>
-      </div>
-      <h4>Mensaje</h4>
-      <p class="mensaje-detalle">{{ solicitud.mensaje }}</p>
-      <div class="modal-acciones">
-        <button type="button" class="btn-secundario" (click)="cerrarDetalle()">Cerrar</button>
-      </div>
-    </section>
+
+        <div class="detalle-datos">
+          <p><span>Solicitante</span><strong>{{ solicitud.solicitante.nombre }}</strong></p>
+          <p><span>Propietario</span><strong>{{ solicitud.propietario.nombre }}</strong></p>
+          <p><span>Fecha</span><strong>{{ solicitud.fechaSolicitud }}</strong></p>
+          <p><span>Estado</span><strong>{{ solicitud.estado }}</strong></p>
+        </div>
+
+        <h3 class="titulo-mensaje">Mensaje</h3>
+        <p class="mensaje-detalle">{{ solicitud.mensaje }}</p>
+
+        <div class="modal-acciones">
+          <button mat-button type="button" (click)="cerrarDetalle()">Cerrar</button>
+        </div>
+      </mat-card-content>
+    </mat-card>
   </div>
 }
-
 <app-dialogo-confirmacion
   [abierto]="dialogoAbierto()"
   [titulo]="accionConfirmacion() === 'eliminar' ? 'Eliminar solicitud' : 'Cancelar solicitud'"
-  [mensaje]="accionConfirmacion() === 'eliminar' ? '¿Estás segura de eliminar este registro? Esta acción no se puede deshacer.' : '¿Deseas cancelar esta solicitud? Su estado cambiará a Cancelada.'"
+  [mensaje]="accionConfirmacion() === 'eliminar'
+    ? '¿Estás segura de eliminar esta solicitud? Esta acción no se puede deshacer.'
+    : '¿Deseas cancelar esta solicitud? Su estado cambiará a Cancelada.'"
   [textoConfirmar]="accionConfirmacion() === 'eliminar' ? 'Sí, eliminar' : 'Sí, cancelar'"
   (confirmar)="confirmarAccion()"
   (cancelar)="cerrarConfirmacion()">
