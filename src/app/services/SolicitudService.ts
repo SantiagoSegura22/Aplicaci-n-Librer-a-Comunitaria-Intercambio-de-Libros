@@ -25,11 +25,11 @@ export class SolicitudService {
         return this.http.post<Solicitud>(this.urlSolicitudes, solicitud);
     }
 
-    actualizarSolicitud(id: number, solicitud: Solicitud): Observable<Solicitud> {
+    actualizarSolicitud(id: number | string, solicitud: Solicitud): Observable<Solicitud> {
         return this.http.put<Solicitud>(`${this.urlSolicitudes}/${id}`, solicitud);
     }
 
-    eliminarSolicitud(id: number): Observable<void> {
+    eliminarSolicitud(id: number | string): Observable<void> {
         return this.http.delete<void>(`${this.urlSolicitudes}/${id}`);
     }
 
