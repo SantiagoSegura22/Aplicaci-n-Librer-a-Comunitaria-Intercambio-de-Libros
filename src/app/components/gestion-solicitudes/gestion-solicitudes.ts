@@ -352,6 +352,20 @@ this.cargando.set(false);
   }
 
 
+  // Devuelve solo los campos que guarda el JSON (sin libro/solicitante/propietario)
+  private aSolicitud(solicitud: SolicitudVista, estado: EstadoSolicitud = solicitud.estado): Solicitud {
+    return {
+      id: solicitud.id,
+      libroId: solicitud.libroId,
+      usuarioSolicitanteId: solicitud.usuarioSolicitanteId,
+      usuarioPropietarioId: solicitud.usuarioPropietarioId,
+      tipoSolicitud: solicitud.tipoSolicitud,
+      mensaje: solicitud.mensaje,
+      estado,
+      fechaSolicitud: solicitud.fechaSolicitud,
+    };
+  }
+
   cambiarEstado(solicitud: SolicitudVista, estado: EstadoSolicitud): void {
     if (
       solicitud.usuarioPropietarioId !== this.usuarioActualId() ||
@@ -360,7 +374,7 @@ this.cargando.set(false);
       return;
     }
 
-    const actualizada: Solicitud = { ...solicitud, estado };
+    const actualizada: Solicitud = this.aSolicitud(solicitud, estado);
 
     this.solicitudService.actualizarSolicitud(solicitud.id, actualizada).subscribe({
       next: () => {
@@ -406,7 +420,7 @@ this.cargando.set(false);
 
     const peticion: Observable<unknown> = accion === 'eliminar'
       ? this.solicitudService.eliminarSolicitud(solicitud.id)
-      : this.solicitudService.actualizarSolicitud(solicitud.id, { ...solicitud, estado: 'Cancelada' });
+      : this.solicitudService.actualizarSolicitud(solicitud.id, this.aSolicitud(solicitud, 'Cancelada'));
 
     peticion.subscribe({
       next: () => {

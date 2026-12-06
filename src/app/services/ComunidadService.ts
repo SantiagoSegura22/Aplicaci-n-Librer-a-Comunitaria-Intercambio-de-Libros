@@ -1,3 +1,4 @@
+import { API_URL } from './api.config';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
@@ -10,9 +11,9 @@ import { Libro } from '../models/Libro';
 })
 export class ComunidadService {
   private http = inject(HttpClient);
-  private urlUsuarios = 'http://localhost:3000/usuarios';
-  private urlValoraciones = 'http://localhost:3000/valoraciones';
-  private urlLibros = 'http://localhost:3000/libros';
+  private urlUsuarios = `${API_URL}/usuarios`;
+  private urlValoraciones = `${API_URL}/valoraciones`;
+  private urlLibros = `${API_URL}/libros`;
 
     // Usuario "logueado": Marvin Castro
   readonly usuarioActualId = 3;

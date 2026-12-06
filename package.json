@@ -7,7 +7,8 @@
     "api": "json-server --watch public/Json/db.json --port 3000",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "api:render": "json-server --watch public/Json/db.json --host 0.0.0.0 --port $PORT"
   },
   "private": true,
   "packageManager": "npm@11.19.1",
