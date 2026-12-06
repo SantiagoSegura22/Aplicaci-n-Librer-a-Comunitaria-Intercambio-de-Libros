@@ -7,6 +7,7 @@ import { CrDetalleLibro } from '../shared/cr-detalle-libro/cr-detalle-libro';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CrConfirmar } from '../shared/cr-confirmar-eliminacion/cr-confirmar';
+import { CrFormLibro } from '../shared/cr-form-libro/cr-form-libro';
 
 @Component({
   imports: [CrDetalleLibro],
@@ -21,10 +22,11 @@ export class GestionLibros {
   private snackBar = inject(MatSnackBar);
   
 
+
   ListaLibros = signal<Libro[]>([]);
   ListarAreas = signal<AreasT[]>([]);
   TextoBusqueda = signal('');
-
+  AreaFiltro = signal('todos');
   Libros = computed(() => this.ListaLibros());
 
 
@@ -44,6 +46,17 @@ export class GestionLibros {
       libro.titulo.toLowerCase().includes(texto)
     );
   });
+  LibrosPorArea = computed(() => {
+  const area = this.AreaFiltro();
+
+  if (area === 'todos') {
+    return this.LibrosFiltrados();
+  }
+
+  return this.LibrosFiltrados().filter(
+    libro => Number(libro.areaTematicaId) === Number(area)
+  );
+});
 
   //Controla si se muestra el modal/panel de detalle; inicia en false para mantenerlo oculto
   mostrarDetalle = signal(false);
@@ -77,31 +90,57 @@ export class GestionLibros {
       });
     });
 }
+  nuevoLibro(): void {
+  this.dialog
+    .open(CrFormLibro, { width: '520px', data: { areas: this.ListarAreas() } })
+    .afterClosed()
+    .subscribe((resultado: Omit<Libro, 'id'> | undefined) => {
+      if (!resultado) return; // canceló
+      this.inicioService.addLibro(resultado).subscribe((creado) => {
+        this.ListaLibros.update((lista) => [...lista, creado]);
+        this.snackBar.open('Libro creado', 'OK', { duration: 3000 });
+      });
+    });
+}
+editarLibro(libro: Libro): void {
+  this.dialog
+    .open(CrFormLibro, { width: '520px', data: { libro, areas: this.ListarAreas() } })
+    .afterClosed()
+    .subscribe((resultado: Libro | undefined) => {
+      if (!resultado) return;
+      this.inicioService.updateLibro(resultado).subscribe((actualizado) => {
+        this.ListaLibros.update((lista) =>
+          lista.map((l) => (l.id === actualizado.id ? actualizado : l))
+        );
+        this.snackBar.open('Libro actualizado', 'OK', { duration: 3000 });
+      });
+    });
+}
 
-  contarLibros(){
+  contarLibros() {
 
-   return this.Libros().length;
+    return this.Libros().length;
 
   }
 
-  contarLibrosEnVenta(){
-    let librosVenta = 0; 
-    
-    for(let i = 0 ; i < this.Libros().length; i++){
+  contarLibrosEnVenta() {
+    let librosVenta = 0;
+
+    for (let i = 0; i < this.Libros().length; i++) {
       const libroActual = this.Libros()[i];
-      if(libroActual.tipoPublicacion == "Venta"){
-        librosVenta ++;
+      if (libroActual.tipoPublicacion == "Venta") {
+        librosVenta++;
       }
     }
     return librosVenta;
   }
-  contarLibrosDonados(){
-    let librosDonados = 0; 
-    
-    for(let i = 0 ; i < this.Libros().length; i++){
+  contarLibrosDonados() {
+    let librosDonados = 0;
+
+    for (let i = 0; i < this.Libros().length; i++) {
       const libroActual = this.Libros()[i];
-      if(libroActual.tipoPublicacion == "Donación"){
-        librosDonados ++;
+      if (libroActual.tipoPublicacion == "Donación") {
+        librosDonados++;
       }
     }
     return librosDonados;

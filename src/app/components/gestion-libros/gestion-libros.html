@@ -1,27 +1,52 @@
 <h1>Gestion de libros</h1>
 <div class="contenedores-gestion">
+    <div>
+    <!-- Contadores -->
     <div class="cardLibrosContados">
-        <div>Total de libros <br><span class="numero-gestion">{{contarLibros()}}</span></div>
-        <div>Libros en venta <br><span class="numero-gestion">{{contarLibrosEnVenta()}}</span></div>
-        <div>Libros Donados  <br><span class="numero-gestion">{{contarLibrosDonados()}}</span></div>
+        <div>
+            <i class="fa-solid fa-book icono-contador"></i>
+            <span>Total de libros</span>
+            <span class="numero-gestion">{{contarLibros()}}</span>
+        </div>
+        <div>
+            <i class="fa-solid fa-tag icono-contador"></i>
+            <span>Libros en venta</span>
+            <span class="numero-gestion">{{contarLibrosEnVenta()}}</span>
+        </div>
+        <div>
+            <i class="fa-solid fa-hand-holding-heart icono-contador"></i>
+            <span>Libros donados</span>
+            <span class="numero-gestion">{{contarLibrosDonados()}}</span>
+        </div>
+        </div>
     </div>
 
-    <div>
-        <input type="search" placeholder="Buscar por título..." (input)="TextoBusqueda.set($any($event.target).value)">
-        <select>
-            <option value="todos">Todos</option>
-            <option value="novela">Novela</option>
-            <option value="fantasia">Fantasía</option>
-            <option value="historia">Historia</option>
-        </select>
-        <button><i class="fa-solid fa-plus"></i><span>&nbsp;&nbsp;</span> Nuevo Libro</button>
+    <!-- Buscador y filtro por área -->
+    <div class="barra-herramientas">
+        <div class="campo-busqueda">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" placeholder="Buscar por título..." (input)="TextoBusqueda.set($any($event.target).value)">
+        </div>
 
+        <div class="campo-filtro">
+            <i class="fa-solid fa-filter"></i>
+            <select (change)="AreaFiltro.set($any($event.target).value)">
+                <option value="todos">Todas las áreas</option>
+                @for (area of ListarAreas(); track area.id) {
+                    <option [value]="area.id">{{ area.nombre }}</option>
+                }
+            </select>
+        </div>
+
+        <button class="btn-nuevo" (click)="nuevoLibro()">
+            <i class="fa-solid fa-plus"></i> Nuevo Libro
+        </button>
     </div>
 
-    <div>
-
+    <!-- Cards de libros -->
+    <div class="todos-los-libros">
         <div class="LibrosDestacados">
-            @for(libro of LibrosFiltrados(); track libro.id){
+            @for(libro of LibrosPorArea(); track libro.id){
             <div class="marcoDestacado">
                 <div>
                     <img [src]="libro.imagen">
@@ -31,7 +56,7 @@
                 </div>
                 <div class="botones-crud">
                     <button class="ver" (click)="abrirDetalleLibro(libro)"><i class="fa-solid fa-eye"></i></button>
-                    <button class="editar"><i class="fa-solid fa-pencil"></i></button>
+                    <button class="editar" (click)="editarLibro(libro)"><i class="fa-solid fa-pencil"></i></button>
                     <button class="borrar" (click)="eliminarLibro(libro)"><i class="fa-solid fa-trash-can"></i></button>
                 </div>
             </div>
@@ -39,6 +64,7 @@
         </div>
     </div>
 </div>
+
 @if (mostrarDetalle() && libroSeleccionado()) {
   <app-cr-detalle-libro
     class="sin-solicitar"
