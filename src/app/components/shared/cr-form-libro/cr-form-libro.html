@@ -1,0 +1,95 @@
+<h2 mat-dialog-title>{{ esEdicion ? 'Editar libro' : 'Nuevo libro' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="guardar()">
+    <mat-dialog-content class="formulario-libro">
+
+        <mat-form-field appearance="outline">
+            <mat-label>Título</mat-label>
+            <input matInput formControlName="titulo" />
+            @if (form.get('titulo')?.hasError('required')) {
+            <mat-error>El título es obligatorio</mat-error>
+            } @else if (form.get('titulo')?.hasError('minlength')) {
+            <mat-error>Mínimo 3 caracteres</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Autor</mat-label>
+            <input matInput formControlName="autor" />
+            <mat-error>El autor es obligatorio</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Descripción</mat-label>
+            <textarea matInput rows="3" formControlName="descripcion"></textarea>
+            <mat-error>La descripción es obligatoria</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Área temática</mat-label>
+            <mat-select formControlName="areaTematicaId">
+                @for (a of data.areas; track a.id) {
+                <mat-option [value]="+a.id">{{ a.nombre }}</mat-option>
+                }
+            </mat-select>
+            <mat-error>Seleccione un área</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Estado físico</mat-label>
+            <mat-select formControlName="estadoFisico">
+                @for (e of estados(); track e.id) {
+                <mat-option [value]="e.nombre">{{ e.nombre }}</mat-option>
+                }
+            </mat-select>
+            <mat-error>Seleccione el estado</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Tipo de publicación</mat-label>
+            <mat-select formControlName="tipoPublicacion">
+                @for (p of publicaciones(); track p.id) {
+                <mat-option [value]="p.nombre">{{ p.nombre }}</mat-option>
+                }
+            </mat-select>
+            <mat-error>Seleccione el tipo</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Disponibilidad</mat-label>
+            <mat-select formControlName="disponibilidad">
+                @for (d of disponibilidades(); track d.id) {
+                <mat-option [value]="d.nombre">{{ d.nombre }}</mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Fecha de publicación</mat-label>
+            <input matInput type="date" formControlName="fechaPublicacion" (focus)="ponerFechaHoy()" />
+            <mat-error>La fecha es obligatoria</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Precio</mat-label>
+            <input matInput type="number" formControlName="precio" />
+            @if (form.controls.precio.hasError('required')) {
+            <mat-error>El precio es obligatorio</mat-error>
+            } @else if (form.controls.precio.hasError('min')) {
+            <mat-error>El precio de una venta debe ser mayor a 0</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Imagen (URL)</mat-label>
+            <input matInput formControlName="imagen" />
+            <mat-error>La imagen es obligatoria</mat-error>
+        </mat-form-field>
+
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end">
+        <button mat-button type="button" mat-dialog-close>Cancelar</button>
+        <button mat-flat-button type="submit">Guardar</button>
+    </mat-dialog-actions>
+</form>

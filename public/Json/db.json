@@ -520,5 +520,43 @@
       "fechaSolicitud": "2026-11-11"
     }
   ],
+  "estadosFisicos": [
+    {
+      "id": "1",
+      "nombre": "Nuevo"
+    },
+    {
+      "id": "2",
+      "nombre": "Muy bueno"
+    },
+    {
+      "id": "3",
+      "nombre": "Bueno"
+    },
+    {
+      "id": "4",
+      "nombre": "Aceptable"
+    }
+  ],
+  "tiposPublicacion": [
+    {
+      "id": "1",
+      "nombre": "Venta"
+    },
+    {
+      "id": "2",
+      "nombre": "Donación"
+    }
+  ],
+  "disponibilidades": [
+    {
+      "id": "1",
+      "nombre": "Disponible"
+    },
+    {
+      "id": "2",
+      "nombre": "Reservado"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

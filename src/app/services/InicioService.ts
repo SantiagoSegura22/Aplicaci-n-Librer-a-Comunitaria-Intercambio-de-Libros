@@ -13,6 +13,8 @@ export class InicioService {
 
     constructor(private http: HttpClient) { }
 
+    
+
     getLibros(): Observable<Libro[]> {
         return this.http.get<Libro[]>(this.LibreriaInicioUrl);
     }
@@ -28,4 +30,5 @@ export class InicioService {
     deleteLibro(id: number): Observable<void> {
         return this.http.delete<void>(`${this.LibreriaInicioUrl}/${id}`);
     }
+    
 }   
