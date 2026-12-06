@@ -1,77 +1,73 @@
 <div class="resenas-lista-page">
-  <!-- Enlace para regresar -->
   <a routerLink="/gestion-resenas" class="volver">
     <i class="fa-solid fa-arrow-left"></i> Volver a reseñas
   </a>
 
-  <!-- Encabezado -->
   <div class="resenas-lista-header">
     <h1>Mis reseñas</h1>
-    <a routerLink="/gestion-resenas/nueva" class="boton-enlace">
-      <i class="fa-solid fa-plus"></i> Nueva reseña
-    </a>
+    <a mat-flat-button routerLink="/gestion-resenas/nueva">Nueva reseña</a>
   </div>
 
-  <!-- Alertas -->
   <app-alerta tipo="error" [mensaje]="errorGeneral()" />
   <app-alerta tipo="exito" [mensaje]="exito()" [cerrable]="true" (cerrar)="exito.set('')" />
 
-  <!-- Buscador de resenas del usuario -->
-  <div class="resenas-lista-filtros">
-    <input
-      type="search"
-      class="filtro-buscar"
-      placeholder="Buscar por libro, título o comentario..."
-      (input)="buscar($event)"
-    />
-  </div>
+  <mat-form-field appearance="outline" class="buscador" subscriptSizing="dynamic">
+    <mat-label>Buscar por libro, título o comentario</mat-label>
+    <input matInput type="search" (input)="buscar($event)" />
+  </mat-form-field>
 
-  <!-- Estados de carga y tabla -->
   @if (cargando()) {
     <p class="mensaje">Cargando reseñas...</p>
-  } @else if (resenasFiltradas().length === 0) {
-    <p class="mensaje">No se encontraron reseñas.</p>
   } @else {
-    <!-- Tabla responsiva con mis resenas -->
-    <div class="tabla-contenedor">
-      <table class="tabla">
-        <thead>
-          <tr>
-            <th>Libro</th>
-            <th>Calificación</th>
-            <th>Título</th>
-            <th>Comentario</th>
-            <th>Fecha</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (r of resenasFiltradas(); track r.id) {
-            <tr>
-              <td>{{ tituloLibro(r.libroId) }}</td>
-              <td class="estrellas">{{ estrellas(r.calificacion) }}</td>
-              <td>{{ r.titulo }}</td>
-              <td>{{ r.comentario }}</td>
-              <td>{{ r.fecha }}</td>
-              <!-- Botones de editar y eliminar -->
-              <td class="acciones">
-                <a [routerLink]="['/gestion-resenas', r.id, 'editar']" class="accion-editar">Editar</a>
-                <button type="button" class="accion-eliminar" (click)="resenaAEliminar.set(r)">Eliminar</button>
-              </td>
-            </tr>
-          }
-        </tbody>
+    <div class="tabla-contenedor mat-elevation-z2">
+      <table mat-table [dataSource]="dataSource" matSort>
+        <ng-container matColumnDef="libro">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Libro</th>
+          <td mat-cell *matCellDef="let r">{{ tituloLibro(r.libroId) }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="calificacion">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Calificación</th>
+          <td mat-cell *matCellDef="let r"><span class="estrellas">{{ estrellas(r.calificacion) }}</span></td>
+        </ng-container>
+
+        <ng-container matColumnDef="titulo">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Título</th>
+          <td mat-cell *matCellDef="let r">{{ r.titulo }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="comentario">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Comentario</th>
+          <td mat-cell *matCellDef="let r">{{ r.comentario }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="fecha">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Fecha</th>
+          <td mat-cell *matCellDef="let r">{{ r.fecha }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef>Acciones</th>
+          <td mat-cell *matCellDef="let r">
+            <div class="acciones-celda">
+              <a mat-stroked-button [routerLink]="['/gestion-resenas', r.id, 'editar']">Editar</a>
+              <button mat-flat-button class="btn-eliminar" type="button" (click)="eliminarResena(r)">
+                Eliminar
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+        <tr mat-row *matRowDef="let fila; columns: columnas"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell sin-datos" [attr.colspan]="columnas.length">No se encontraron reseñas.</td>
+        </tr>
       </table>
+
+      <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 25]" showFirstLastButtons
+        aria-label="Seleccionar página de reseñas"></mat-paginator>
     </div>
   }
-
-  <!-- Modal de confirmacion antes de borrar -->
-  <app-dialogo-confirmacion
-    [abierto]="resenaAEliminar() !== null"
-    titulo="Eliminar reseña"
-    mensaje="¿Seguro que quieres eliminar esta reseña? Esta acción no se puede deshacer."
-    textoConfirmar="Eliminar"
-    (confirmar)="confirmarEliminar()"
-    (cancelar)="resenaAEliminar.set(null)"
-  />
 </div>

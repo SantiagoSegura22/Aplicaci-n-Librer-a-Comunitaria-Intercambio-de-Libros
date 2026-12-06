@@ -2,68 +2,70 @@
   <div class="resenas-header">
     <h1>Gestión de Reseñas</h1>
     <div class="resenas-acciones">
-      <a routerLink="/gestion-resenas/mis-resenas" class="boton-enlace">Mis reseñas</a>
-      <a routerLink="/gestion-resenas/nueva" class="boton-enlace">Nueva reseña</a>
+      <a mat-stroked-button routerLink="/gestion-resenas/mis-resenas">Mis reseñas</a>
+      <a mat-flat-button routerLink="/gestion-resenas/nueva">Nueva reseña</a>
     </div>
   </div>
 
-  <!-- Alertas de error y exito -->
   <app-alerta tipo="error" [mensaje]="error()" />
   <app-alerta tipo="exito" [mensaje]="exito()" [cerrable]="true" (cerrar)="exito.set('')" />
 
-  <!-- Barra de busqueda y filtros -->
   <div class="resenas-filtros">
-    <input
-      type="search"
-      class="filtro-buscar"
-      placeholder="Buscar por título del libro..."
-      (input)="buscar($event)"
-    />
+    <mat-form-field appearance="outline" class="buscador" subscriptSizing="dynamic">
+      <mat-label>Buscar por título del libro</mat-label>
+      <input matInput type="search" (input)="buscar($event)" />
+    </mat-form-field>
 
-    <!-- Filtro desplegable por libro -->
-    <select class="filtro-select" (change)="filtrarPorLibro($event)">
-      <option value="">Todos los libros</option>
-      @for (libro of libros(); track libro.id) {
-        <option [value]="libro.id">{{ libro.titulo }}</option>
-      }
-    </select>
+    <mat-form-field appearance="outline" class="filtro-select" subscriptSizing="dynamic">
+      <mat-label>Libro</mat-label>
+      <mat-select [value]="filtroLibro()" (selectionChange)="filtroLibro.set($event.value)">
+        <mat-option [value]="null">Todos los libros</mat-option>
+        @for (libro of libros(); track libro.id) {
+          <mat-option [value]="libro.id">{{ libro.titulo }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
 
-    <!-- Filtro desplegable por categoria -->
-    <select class="filtro-select" (change)="filtrarPorCategoria($event)">
-      <option value="">Todas las categorías</option>
-      @for (cat of categorias(); track cat.id) {
-        <option [value]="cat.id">{{ cat.nombre }}</option>
-      }
-    </select>
+    <mat-form-field appearance="outline" class="filtro-select" subscriptSizing="dynamic">
+      <mat-label>Categoría</mat-label>
+      <mat-select [value]="filtroCategoria()" (selectionChange)="filtroCategoria.set($event.value)">
+        <mat-option [value]="null">Todas las categorías</mat-option>
+        @for (cat of categorias(); track cat.id) {
+          <mat-option [value]="cat.id">{{ cat.nombre }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
 
-    <!-- Filtro desplegable por estrellas -->
-    <select class="filtro-select" (change)="filtrarPorCalificacion($event)">
-      <option value="">Todas las calificaciones</option>
-      <option value="5">★★★★★ 5</option>
-      <option value="4">★★★★☆ 4</option>
-      <option value="3">★★★☆☆ 3</option>
-      <option value="2">★★☆☆☆ 2</option>
-      <option value="1">★☆☆☆☆ 1</option>
-    </select>
+    <mat-form-field appearance="outline" class="filtro-select" subscriptSizing="dynamic">
+      <mat-label>Calificación</mat-label>
+      <mat-select [value]="filtroCalificacion()" (selectionChange)="filtroCalificacion.set($event.value)">
+        <mat-option [value]="null">Todas</mat-option>
+        <mat-option [value]="5">★★★★★ 5</mat-option>
+        <mat-option [value]="4">★★★★☆ 4</mat-option>
+        <mat-option [value]="3">★★★☆☆ 3</mat-option>
+        <mat-option [value]="2">★★☆☆☆ 2</mat-option>
+        <mat-option [value]="1">★☆☆☆☆ 1</mat-option>
+      </mat-select>
+    </mat-form-field>
   </div>
 
-  <!-- Estados de carga y contenido -->
   @if (cargando()) {
     <p class="mensaje">Cargando reseñas...</p>
   } @else {
-
-    <div class="resenas-promedio">
-      <span class="promedio-label">Promedio de calificaciones:</span>
-      @if (resenasFiltradas().length > 0) {
-        <span class="estrellas-display">{{ estrellas(promedioGeneral()) }}</span>
-        <span class="promedio-valor">{{ promedioGeneral().toFixed(1) }} / 5</span>
-        <span class="promedio-total">
-          {{ resenasFiltradas().length === 1 ? '1 reseña' : resenasFiltradas().length + ' reseñas' }}
-        </span>
-      } @else {
-        <span class="promedio-total">Sin reseñas para mostrar</span>
-      }
-    </div>
+    <mat-card appearance="outlined" class="resenas-promedio">
+      <mat-card-content class="resenas-promedio__contenido">
+        <span class="promedio-label">Promedio de calificaciones:</span>
+        @if (resenasFiltradas().length > 0) {
+          <span class="estrellas-display">{{ estrellas(promedioGeneral()) }}</span>
+          <span class="promedio-valor">{{ promedioGeneral().toFixed(1) }} / 5</span>
+          <span class="promedio-total">
+            {{ resenasFiltradas().length === 1 ? '1 reseña' : resenasFiltradas().length + ' reseñas' }}
+          </span>
+        } @else {
+          <span class="promedio-total">Sin reseñas para mostrar</span>
+        }
+      </mat-card-content>
+    </mat-card>
 
     @if (resenasFiltradas().length === 0) {
       <p class="mensaje">No se encontraron reseñas con los filtros seleccionados.</p>
@@ -77,18 +79,15 @@
             [categoriaLibro]="nombreCategoriaLibro(r.libroId)"
             [nombreUsuario]="nombreUsuario(r.usuarioId)"
           >
-            <!-- Acciones solo para resenas propias -->
             @if (esMia(r)) {
-              <a [routerLink]="['/gestion-resenas', r.id, 'editar']" class="accion-editar" title="Editar">
-                <i class="fa-solid fa-pencil"></i>
-              </a>
+              <a mat-stroked-button [routerLink]="['/gestion-resenas', r.id, 'editar']">Editar</a>
               <button
+                mat-flat-button
+                class="btn-eliminar"
                 type="button"
-                class="accion-eliminar"
-                title="Eliminar"
-                (click)="resenaAEliminar.set(r)"
+                (click)="eliminarResena(r)"
               >
-                <i class="fa-solid fa-trash-can"></i>
+                Eliminar
               </button>
             }
           </app-gr-tarjeta-resena>
@@ -96,14 +95,4 @@
       </div>
     }
   }
-
-  <!-- Modal de confirmacion antes de borrar -->
-  <app-dialogo-confirmacion
-    [abierto]="resenaAEliminar() !== null"
-    titulo="Eliminar reseña"
-    mensaje="¿Seguro que quieres eliminar esta reseña? Esta acción no se puede deshacer."
-    textoConfirmar="Eliminar"
-    (confirmar)="confirmarEliminar()"
-    (cancelar)="resenaAEliminar.set(null)"
-  />
 </div>
